@@ -359,8 +359,17 @@ export function CartPageClient({
           </div>
         </dl>
 
+        {cart.items.length > 0 ? (
+          <Link
+            className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-md bg-green-600 px-4 text-sm font-medium text-white transition-colors hover:bg-green-700"
+            href="/checkout"
+          >
+            Proceed to checkout
+          </Link>
+        ) : null}
+
         <button
-          className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-md border border-red-200 px-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:border-zinc-200 disabled:text-zinc-400"
+          className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-md border border-red-200 px-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:border-zinc-200 disabled:text-zinc-400"
           disabled={cart.items.length === 0 || pendingKey === "empty"}
           onClick={handleEmptyCart}
           type="button"

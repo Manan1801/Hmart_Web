@@ -376,10 +376,17 @@ export function StorefrontHeader({
             </div>
             <Link
               className="flex w-full items-center justify-center rounded-full bg-green-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+              href="/checkout"
+              onClick={() => setCartOpen(false)}
+            >
+              Checkout →
+            </Link>
+            <Link
+              className="mt-2 flex w-full items-center justify-center rounded-full border border-zinc-200 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
               href="/cart"
               onClick={() => setCartOpen(false)}
             >
-              View full cart →
+              View full cart
             </Link>
             <button
               className="mt-2 w-full text-center text-xs text-zinc-400 transition-colors hover:text-zinc-700"
