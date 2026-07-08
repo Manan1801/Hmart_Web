@@ -16,12 +16,12 @@ type OrderRecord = {
   tax_total: number;
   shipping_total: number;
   grand_total: number;
-  notes: string | null;
   created_at: string;
 };
 
 type OrderDetailRecord = OrderRecord & {
   payment_status: string | null;
+  metadata: Record<string, unknown> | null;
 };
 
 type DeliveryRecord = {
@@ -80,7 +80,7 @@ export async function getBuyerOrders(userId: string): Promise<{
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, buyer_id, status, currency, subtotal, discount_total, tax_total, shipping_total, grand_total, notes, created_at",
+      "id, order_number, buyer_id, status, currency, subtotal, discount_total, tax_total, shipping_total, grand_total, created_at",
     )
     .eq("buyer_id", userId)
     .order("created_at", { ascending: false })
@@ -101,7 +101,7 @@ export async function getBuyerOrderById(
   const { data: order, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, buyer_id, status, payment_status, currency, subtotal, discount_total, tax_total, shipping_total, grand_total, notes, created_at",
+      "id, order_number, buyer_id, status, payment_status, currency, subtotal, discount_total, tax_total, shipping_total, grand_total, metadata, created_at",
     )
     .eq("id", orderId)
     .eq("buyer_id", userId)
@@ -135,11 +135,13 @@ export async function getBuyerOrderById(
     .maybeSingle()
     .returns<DeliveryRecord | null>();
 
+  const shippingSnapshot = order.metadata?.shipping_address;
+
   return {
     order: {
       ...mapOrder(order),
       buyerId: order.buyer_id,
-      notes: order.notes,
+      notes: typeof shippingSnapshot === "string" ? shippingSnapshot : null,
       paymentStatus: order.payment_status ?? "unpaid",
       delivery: delivery
         ? { status: delivery.status, trackingNumber: delivery.tracking_number }
