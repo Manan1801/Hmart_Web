@@ -35,8 +35,15 @@ export type BuyerOrderItem = {
   lineTotal: number;
 };
 
+export type BuyerOrderDelivery = {
+  status: string;
+  trackingNumber: string | null;
+};
+
 export type BuyerOrderDetail = BuyerOrderListItem & {
   buyerId: string;
   notes: string | null;
+  paymentStatus: string;
+  delivery: BuyerOrderDelivery | null;
   items: BuyerOrderItem[];
 };

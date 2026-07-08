@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import {
   createAddressAction,
   deleteAddressAction,
-  placeOrderAction,
   updateAddressAction,
 } from "@/src/lib/checkout/actions";
 import {
@@ -17,6 +16,7 @@ import {
   type CheckoutData,
 } from "@/src/lib/checkout/types";
 import { formatCurrency } from "@/src/lib/storefront/format";
+import { RazorpayCheckoutButton } from "./razorpay-checkout-button";
 
 function SubmitButton({
   children,
@@ -279,18 +279,6 @@ function OrderSummary({
   checkout: CheckoutData;
   selectedAddressId: string;
 }) {
-  const router = useRouter();
-  const [state, formAction] = useActionState(
-    placeOrderAction,
-    initialCheckoutActionState,
-  );
-
-  useEffect(() => {
-    if (state.status === "success") {
-      router.refresh();
-    }
-  }, [router, state.status]);
-
   return (
     <aside className="h-fit rounded-lg border border-zinc-200 bg-white p-5">
       <h2 className="text-lg font-semibold text-zinc-950">Order summary</h2>
@@ -339,13 +327,13 @@ function OrderSummary({
         </div>
       </dl>
 
-      <form action={formAction} className="mt-6 space-y-3">
-        <input name="addressId" type="hidden" value={selectedAddressId} />
-        <SubmitButton disabled={!selectedAddressId} pendingText="Placing order...">
-          Place Order
-        </SubmitButton>
-        <ActionMessage state={state} />
-      </form>
+      <div className="mt-6">
+        <RazorpayCheckoutButton
+          addressId={selectedAddressId}
+          disabled={!selectedAddressId}
+          grandTotal={checkout.totals.grandTotal}
+        />
+      </div>
     </aside>
   );
 }

@@ -135,7 +135,12 @@ export default async function AdminOrdersPage({
                 {orders.map((order) => (
                   <tr className="align-top text-zinc-700" key={order.id}>
                     <td className="px-5 py-4 font-medium text-zinc-950">
-                      {order.orderNumber}
+                      <Link
+                        className="text-zinc-950 underline-offset-2 hover:underline"
+                        href={`/admin/orders/${order.id}`}
+                      >
+                        {order.orderNumber}
+                      </Link>
                     </td>
                     <td className="px-5 py-4">{order.buyerId.slice(0, 8)}</td>
                     <td className="px-5 py-4">

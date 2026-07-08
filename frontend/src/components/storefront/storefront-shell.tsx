@@ -376,10 +376,17 @@ export function StorefrontHeader({
             </div>
             <Link
               className="flex w-full items-center justify-center rounded-full bg-green-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+              href="/checkout"
+              onClick={() => setCartOpen(false)}
+            >
+              Checkout →
+            </Link>
+            <Link
+              className="mt-2 flex w-full items-center justify-center rounded-full border border-zinc-200 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
               href="/cart"
               onClick={() => setCartOpen(false)}
             >
-              View full cart →
+              View full cart
             </Link>
             <button
               className="mt-2 w-full text-center text-xs text-zinc-400 transition-colors hover:text-zinc-700"
@@ -449,14 +456,25 @@ export function StorefrontHeader({
             )}
           </button>
 
-          {/* Hamburger / profile */}
-          <button
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
-            onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
-            title="Menu"
-          >
-            <MenuIcon className="size-6" />
-          </button>
+          {/* Profile avatar (logged in) / hamburger (logged out) */}
+          {userEmail ? (
+            <button
+              aria-label="Account"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700 transition-colors hover:bg-green-200"
+              onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
+              title={userName ?? userEmail}
+            >
+              {(userName ?? userEmail).charAt(0).toUpperCase()}
+            </button>
+          ) : (
+            <button
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
+              onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
+              title="Menu"
+            >
+              <MenuIcon className="size-6" />
+            </button>
+          )}
         </div>
 
         {/* Category pills */}

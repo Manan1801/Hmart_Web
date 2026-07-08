@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { AdminSidebar } from "@/src/components/admin/admin-sidebar";
 import { AdminTopNav } from "@/src/components/admin/admin-top-nav";
+import { requireRole } from "@/src/lib/auth/roles";
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  await requireRole("admin", "/admin");
+
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950">
       <AdminSidebar />
