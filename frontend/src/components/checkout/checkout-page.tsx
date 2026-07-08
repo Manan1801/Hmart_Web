@@ -158,7 +158,7 @@ function AddressFields({ address }: { address?: CheckoutAddress }) {
   );
 }
 
-function CreateAddressForm() {
+function CreateAddressForm({ onSuccess }: { onSuccess?: () => void }) {
   const router = useRouter();
   const [state, formAction] = useActionState(
     createAddressAction,
@@ -168,8 +168,9 @@ function CreateAddressForm() {
   useEffect(() => {
     if (state.status === "success") {
       router.refresh();
+      onSuccess?.();
     }
-  }, [router, state.status]);
+  }, [router, state.status, onSuccess]);
 
   return (
     <form action={formAction} className="rounded-lg border border-zinc-200 bg-white p-5">
@@ -347,6 +348,7 @@ export function CheckoutPageClient({ checkout }: { checkout: CheckoutData }) {
     [checkout.addresses],
   );
   const [selectedAddressId, setSelectedAddressId] = useState(defaultAddressId);
+  const [showAddForm, setShowAddForm] = useState(false);
 
   useEffect(() => {
     void Promise.resolve().then(() => setSelectedAddressId(defaultAddressId));
@@ -388,9 +390,7 @@ export function CheckoutPageClient({ checkout }: { checkout: CheckoutData }) {
         </div>
 
         {checkout.addresses.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-6 text-sm text-zinc-600">
-            No saved addresses yet.
-          </div>
+          <CreateAddressForm />
         ) : (
           <div className="space-y-4">
             {checkout.addresses.map((address) => (
@@ -401,10 +401,20 @@ export function CheckoutPageClient({ checkout }: { checkout: CheckoutData }) {
                 onSelect={() => setSelectedAddressId(address.id)}
               />
             ))}
+
+            {showAddForm ? (
+              <CreateAddressForm onSuccess={() => setShowAddForm(false)} />
+            ) : (
+              <button
+                className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+                onClick={() => setShowAddForm(true)}
+                type="button"
+              >
+                + Add a new address
+              </button>
+            )}
           </div>
         )}
-
-        <CreateAddressForm />
       </section>
 
       <OrderSummary
