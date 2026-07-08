@@ -79,9 +79,20 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             Placed {formatDate(order.createdAt)}
           </p>
         </div>
-        <span className="w-fit rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700">
-          {formatStatus(order.status)}
-        </span>
+        <div className="flex w-fit flex-wrap gap-2">
+          <span className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700">
+            {formatStatus(order.status)}
+          </span>
+          <span
+            className={`rounded-full px-3 py-1 text-sm font-medium ${
+              order.paymentStatus === "paid"
+                ? "bg-emerald-50 text-emerald-700"
+                : "bg-amber-50 text-amber-700"
+            }`}
+          >
+            {order.paymentStatus === "paid" ? "Paid" : formatStatus(order.paymentStatus)}
+          </span>
+        </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -122,7 +133,8 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           </div>
         </section>
 
-        <aside className="h-fit rounded-lg border border-zinc-200 bg-white p-5">
+        <aside className="h-fit space-y-6">
+          <div className="rounded-lg border border-zinc-200 bg-white p-5">
           <h2 className="text-lg font-semibold text-zinc-950">Totals</h2>
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
@@ -156,6 +168,35 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               </dd>
             </div>
           </dl>
+          </div>
+
+          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+            <h2 className="text-lg font-semibold text-zinc-950">Delivery</h2>
+            {order.delivery ? (
+              <div className="mt-3 space-y-1 text-sm text-zinc-600">
+                <p>
+                  Status:{" "}
+                  <span className="font-medium text-zinc-950">
+                    {formatStatus(order.delivery.status)}
+                  </span>
+                </p>
+                {order.delivery.trackingNumber ? (
+                  <p>
+                    Tracking:{" "}
+                    <span className="font-medium text-zinc-950">
+                      {order.delivery.trackingNumber}
+                    </span>
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="mt-3 text-sm text-zinc-600">
+                {order.paymentStatus === "paid"
+                  ? "Your order is being prepared. Tracking will appear once a delivery partner is assigned."
+                  : "Delivery details will appear after payment is confirmed."}
+              </p>
+            )}
+          </div>
         </aside>
       </div>
     </div>

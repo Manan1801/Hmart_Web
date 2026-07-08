@@ -449,14 +449,25 @@ export function StorefrontHeader({
             )}
           </button>
 
-          {/* Hamburger / profile */}
-          <button
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
-            onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
-            title="Menu"
-          >
-            <MenuIcon className="size-6" />
-          </button>
+          {/* Profile avatar (logged in) / hamburger (logged out) */}
+          {userEmail ? (
+            <button
+              aria-label="Account"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700 transition-colors hover:bg-green-200"
+              onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
+              title={userName ?? userEmail}
+            >
+              {(userName ?? userEmail).charAt(0).toUpperCase()}
+            </button>
+          ) : (
+            <button
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
+              onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
+              title="Menu"
+            >
+              <MenuIcon className="size-6" />
+            </button>
+          )}
         </div>
 
         {/* Category pills */}

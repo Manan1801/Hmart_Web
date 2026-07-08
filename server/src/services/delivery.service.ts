@@ -39,7 +39,7 @@ export async function updateDeliveryStatus(
 ) {
   const { data: delivery } = await supabase
     .from("deliveries")
-    .select("id, partner_id, status")
+    .select("id, partner_id, status, order_id")
     .eq("id", deliveryId)
     .eq("partner_id", userId)
     .single();
@@ -60,6 +60,20 @@ export async function updateDeliveryStatus(
     note: note ?? null,
     created_by: userId,
   });
+
+  // Sync delivery progress back onto the order so buyers/admins see fulfillment state.
+  const orderStatusMap: Record<string, string> = {
+    picked_up: "shipped",
+    in_transit: "shipped",
+    delivered: "delivered",
+  };
+  const mappedOrderStatus = orderStatusMap[status];
+  if (mappedOrderStatus && delivery.order_id) {
+    await supabase
+      .from("orders")
+      .update({ status: mappedOrderStatus, updated_at: new Date().toISOString() })
+      .eq("id", delivery.order_id);
+  }
 
   return { deliveryId, status };
 }

@@ -20,6 +20,15 @@ type OrderRecord = {
   created_at: string;
 };
 
+type OrderDetailRecord = OrderRecord & {
+  payment_status: string | null;
+};
+
+type DeliveryRecord = {
+  status: string;
+  tracking_number: string | null;
+};
+
 type OrderItemRecord = {
   id: string;
   variant_id: string;
@@ -92,12 +101,12 @@ export async function getBuyerOrderById(
   const { data: order, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, buyer_id, status, currency, subtotal, discount_total, tax_total, shipping_total, grand_total, notes, created_at",
+      "id, order_number, buyer_id, status, payment_status, currency, subtotal, discount_total, tax_total, shipping_total, grand_total, notes, created_at",
     )
     .eq("id", orderId)
     .eq("buyer_id", userId)
     .maybeSingle()
-    .returns<OrderRecord | null>();
+    .returns<OrderDetailRecord | null>();
 
   if (error) {
     return { order: null, error: error.message };
@@ -119,11 +128,22 @@ export async function getBuyerOrderById(
     return { order: null, error: itemsError.message };
   }
 
+  const { data: delivery } = await supabase
+    .from("deliveries")
+    .select("status, tracking_number")
+    .eq("order_id", order.id)
+    .maybeSingle()
+    .returns<DeliveryRecord | null>();
+
   return {
     order: {
       ...mapOrder(order),
       buyerId: order.buyer_id,
       notes: order.notes,
+      paymentStatus: order.payment_status ?? "unpaid",
+      delivery: delivery
+        ? { status: delivery.status, trackingNumber: delivery.tracking_number }
+        : null,
       items: (items ?? []).map(mapOrderItem),
     },
     error: null,
