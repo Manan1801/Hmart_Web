@@ -34,7 +34,7 @@ export function CategoryForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Name</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={category?.name}
             maxLength={120}
             minLength={2}
@@ -47,7 +47,7 @@ export function CategoryForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Slug</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={category?.slug}
             name="slug"
             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -60,7 +60,7 @@ export function CategoryForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Description</span>
         <textarea
-          className="mt-2 min-h-24 w-full resize-y rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 min-h-24 w-full resize-y rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={category?.description ?? ""}
           maxLength={500}
           name="description"
@@ -70,7 +70,7 @@ export function CategoryForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Image URL</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={category?.image_url ?? ""}
           maxLength={2000}
           name="imageUrl"
@@ -85,7 +85,7 @@ export function CategoryForm({
             Parent category
           </span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={category?.parent_id ?? ""}
             name="parentId"
           >
@@ -103,7 +103,7 @@ export function CategoryForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Sort order</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={category?.sort_order ?? 0}
             max={100000}
             min={0}

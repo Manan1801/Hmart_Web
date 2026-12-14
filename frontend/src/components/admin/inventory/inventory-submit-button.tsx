@@ -15,11 +15,11 @@ export function InventorySubmitButton({
   const className =
     variant === "danger"
       ? "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-300"
-      : "bg-zinc-950 text-white hover:bg-zinc-800 disabled:bg-zinc-400";
+      : "bg-green-700 text-white hover:bg-green-800 disabled:bg-zinc-400";
 
   return (
     <button
-      className={`inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed ${className}`}
+      className={`inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed ${className}`}
       disabled={pending}
       type="submit"
     >

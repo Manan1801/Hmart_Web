@@ -63,7 +63,7 @@ export function InventoryAddStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Location</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="locationId"
           required
         >
@@ -73,7 +73,7 @@ export function InventoryAddStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Variant</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="variantId"
           required
         >
@@ -84,7 +84,7 @@ export function InventoryAddStockForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Quantity</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             min={1}
             name="quantity"
             required
@@ -94,7 +94,7 @@ export function InventoryAddStockForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Reorder threshold</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={10}
             min={0}
             name="reorderThreshold"
@@ -105,7 +105,7 @@ export function InventoryAddStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Notes</span>
         <textarea
-          className="mt-2 min-h-16 w-full resize-y rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 min-h-16 w-full resize-y rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           maxLength={500}
           name="notes"
           placeholder="Optional incoming note"
@@ -134,7 +134,7 @@ export function InventoryRemoveStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Location</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="locationId"
           required
         >
@@ -144,7 +144,7 @@ export function InventoryRemoveStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Variant</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="variantId"
           required
         >
@@ -154,7 +154,7 @@ export function InventoryRemoveStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Quantity</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           min={1}
           name="quantity"
           required
@@ -164,7 +164,7 @@ export function InventoryRemoveStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Notes</span>
         <textarea
-          className="mt-2 min-h-16 w-full resize-y rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 min-h-16 w-full resize-y rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           maxLength={500}
           name="notes"
           placeholder="Optional outgoing note"
@@ -198,7 +198,7 @@ export function InventoryTransferStockForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">From location</span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             name="fromLocationId"
             required
           >
@@ -208,7 +208,7 @@ export function InventoryTransferStockForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">To location</span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             name="toLocationId"
             required
           >
@@ -219,7 +219,7 @@ export function InventoryTransferStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Variant</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="variantId"
           required
         >
@@ -229,7 +229,7 @@ export function InventoryTransferStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Quantity</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           min={1}
           name="quantity"
           required
@@ -239,7 +239,7 @@ export function InventoryTransferStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Notes</span>
         <textarea
-          className="mt-2 min-h-16 w-full resize-y rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 min-h-16 w-full resize-y rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           maxLength={500}
           name="notes"
           placeholder="Optional transfer note"
@@ -268,7 +268,7 @@ export function InventoryAdjustStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Location</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="locationId"
           required
         >
@@ -278,7 +278,7 @@ export function InventoryAdjustStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Variant</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           name="variantId"
           required
         >
@@ -289,7 +289,7 @@ export function InventoryAdjustStockForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Direction</span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue="increase"
             name="direction"
             required
@@ -301,7 +301,7 @@ export function InventoryAdjustStockForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Quantity</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             min={1}
             name="quantity"
             required
@@ -312,7 +312,7 @@ export function InventoryAdjustStockForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Notes</span>
         <textarea
-          className="mt-2 min-h-16 w-full resize-y rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 min-h-16 w-full resize-y rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           maxLength={500}
           name="notes"
           placeholder="Reason for adjustment"

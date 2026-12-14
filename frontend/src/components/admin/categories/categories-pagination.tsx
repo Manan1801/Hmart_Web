@@ -39,7 +39,7 @@ export function CategoriesPagination({
       <div className="flex items-center gap-2">
         <Link
           aria-disabled={page <= 1}
-          className={`rounded-md border px-3 py-2 font-medium ${
+          className={`rounded-lg border px-3 py-2 font-medium ${
             page <= 1
               ? "pointer-events-none border-zinc-200 text-zinc-300"
               : "border-zinc-300 text-zinc-700 hover:bg-zinc-50"
@@ -53,7 +53,7 @@ export function CategoriesPagination({
         </span>
         <Link
           aria-disabled={page >= totalPages}
-          className={`rounded-md border px-3 py-2 font-medium ${
+          className={`rounded-lg border px-3 py-2 font-medium ${
             page >= totalPages
               ? "pointer-events-none border-zinc-200 text-zinc-300"
               : "border-zinc-300 text-zinc-700 hover:bg-zinc-50"

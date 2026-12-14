@@ -15,7 +15,7 @@ export function ProductsSearch({
       <label>
         <span className="sr-only">Search products</span>
         <input
-          className="h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors placeholder:text-zinc-400 focus:border-zinc-950"
+          className="h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors placeholder:text-zinc-400 focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={search}
           name="q"
           placeholder="Search name, brand, slug, or SKU"
@@ -26,7 +26,7 @@ export function ProductsSearch({
       <label>
         <span className="sr-only">Filter by category</span>
         <select
-          className="h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={categoryId}
           name="category"
         >
@@ -40,7 +40,7 @@ export function ProductsSearch({
       </label>
 
       <button
-        className="h-10 rounded-md bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+        className="h-10 rounded-lg bg-green-700 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800"
         type="submit"
       >
         Apply
@@ -48,7 +48,7 @@ export function ProductsSearch({
 
       {search || categoryId ? (
         <Link
-          className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+          className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
           href="/admin/products"
         >
           Clear

@@ -18,7 +18,7 @@ export default async function ProductDetailPage({
 
   if (error) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+      <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
         <h1 className="text-base font-semibold">Unable to load product</h1>
         <p className="mt-2 text-sm leading-6">{error}</p>
       </div>

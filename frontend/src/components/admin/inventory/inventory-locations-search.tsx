@@ -33,7 +33,7 @@ export function InventoryLocationsSearch({
       <label className="flex-1">
         <span className="sr-only">Search locations</span>
         <input
-          className="h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={locQ}
           name="locQ"
           placeholder="Search locations"
@@ -41,14 +41,14 @@ export function InventoryLocationsSearch({
         />
       </label>
       <button
-        className="inline-flex h-10 items-center justify-center rounded-md bg-zinc-950 px-4 text-sm font-medium text-white"
+        className="inline-flex h-10 items-center justify-center rounded-lg bg-green-700 px-4 text-sm font-medium text-white"
         type="submit"
       >
         Search
       </button>
       {locQ ? (
         <a
-          className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700"
+          className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700"
           href={buildInventoryHref({
             locPage: 1,
             lowPage,

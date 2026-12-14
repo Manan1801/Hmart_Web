@@ -53,7 +53,7 @@ function ProductImageCard({
   const canMoveDown = index < imageCount - 1;
 
   return (
-    <article className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+    <article className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <div className="relative aspect-square bg-zinc-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

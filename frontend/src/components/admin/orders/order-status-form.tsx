@@ -31,7 +31,7 @@ export function OrderStatusForm({
       <input name="orderId" type="hidden" value={orderId} />
       <div className="flex gap-2">
         <select
-          className="h-9 rounded-md border border-zinc-300 bg-white px-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="h-9 rounded-lg border border-zinc-300 bg-white px-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={status}
           name="status"
         >
@@ -42,7 +42,7 @@ export function OrderStatusForm({
           ))}
         </select>
         <button
-          className="inline-flex h-9 items-center justify-center rounded-md bg-zinc-950 px-3 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
+          className="inline-flex h-9 items-center justify-center rounded-lg bg-green-700 px-3 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
           disabled={isPending}
           type="submit"
         >

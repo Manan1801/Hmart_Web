@@ -45,7 +45,7 @@ export function InventoryLocationsPagination({
       <div className="flex items-center gap-2">
         <Link
           aria-disabled={locPage <= 1}
-          className={`rounded-md border px-3 py-2 font-medium ${
+          className={`rounded-lg border px-3 py-2 font-medium ${
             locPage <= 1
               ? "pointer-events-none border-zinc-200 text-zinc-300"
               : "border-zinc-300 text-zinc-700 hover:bg-zinc-50"
@@ -59,7 +59,7 @@ export function InventoryLocationsPagination({
         </span>
         <Link
           aria-disabled={locPage >= totalPages}
-          className={`rounded-md border px-3 py-2 font-medium ${
+          className={`rounded-lg border px-3 py-2 font-medium ${
             locPage >= totalPages
               ? "pointer-events-none border-zinc-200 text-zinc-300"
               : "border-zinc-300 text-zinc-700 hover:bg-zinc-50"

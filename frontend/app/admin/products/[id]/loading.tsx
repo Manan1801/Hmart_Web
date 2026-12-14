@@ -1,7 +1,7 @@
 export default function ProductDetailLoading() {
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-zinc-200 bg-white p-5">
+      <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
         <div className="h-5 w-36 animate-pulse rounded bg-zinc-200" />
         <div className="mt-4 h-8 w-80 max-w-full animate-pulse rounded bg-zinc-100" />
         <div className="mt-3 h-4 w-48 animate-pulse rounded bg-zinc-100" />

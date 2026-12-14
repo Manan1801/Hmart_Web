@@ -9,6 +9,7 @@ import {
 } from "@/src/lib/admin/products";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Products" };
 
 type ProductsPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -40,6 +41,7 @@ export default async function AdminProductsPage({
   const search = getSearchParam(params, "q").trim();
   const categoryId = getSearchParam(params, "category").trim();
   const page = getPageParam(getSearchParam(params, "page"));
+  const openCreate = getSearchParam(params, "new") === "1";
 
   const [productList, categoryOptions] = await Promise.all([
     getProducts({ categoryId, page, search }),
@@ -50,33 +52,46 @@ export default async function AdminProductsPage({
     <>
       <AdminPageHeader
         description="Create, edit, and manage HMART products, SKUs, pricing, and status."
+        eyebrow="Catalog"
         title="Products"
       />
 
-      <div className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-zinc-950">
-            Create Product
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">
-            Add a new catalog item with category, SKU, and base price.
-          </p>
-          <div className="mt-5">
+      <div className="space-y-6">
+        <details
+          className="group scroll-mt-24 rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+          id="create-product"
+          open={openCreate}
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+            <div>
+              <h2 className="text-base font-semibold text-zinc-950">Create product</h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                Add a new catalog item with category, SKU and base price.
+              </p>
+            </div>
+            <span className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-green-700 px-4 text-sm font-semibold text-white shadow-sm group-open:bg-zinc-100 group-open:text-zinc-700">
+              <span className="group-open:hidden">+ New product</span>
+              <span className="hidden group-open:inline">Close</span>
+            </span>
+          </summary>
+          <div className="border-t border-zinc-100 p-5">
             {categoryOptions.categories.length === 0 ? (
               <p className="text-sm text-zinc-600">
                 Create at least one category before adding products.
               </p>
             ) : (
-              <ProductForm
-                categories={categoryOptions.categories}
-                mode="create"
-              />
+              <div className="max-w-3xl">
+                <ProductForm
+                  categories={categoryOptions.categories}
+                  mode="create"
+                />
+              </div>
             )}
           </div>
-        </section>
+        </details>
 
         <section className="space-y-4">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <div>
                 <h2 className="text-base font-semibold text-zinc-950">
@@ -95,7 +110,7 @@ export default async function AdminProductsPage({
           </div>
 
           {productList.error || categoryOptions.error ? (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
               <h2 className="text-base font-semibold">Unable to load products</h2>
               <p className="mt-2 text-sm leading-6">
                 {productList.error ?? categoryOptions.error}

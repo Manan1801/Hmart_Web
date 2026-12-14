@@ -23,7 +23,7 @@ export function ProductImageUploadForm({ productId }: { productId: string }) {
         <span className="text-sm font-medium text-zinc-800">Image file</span>
         <input
           accept="image/jpeg,image/png,image/webp,image/gif"
-          className="mt-2 block w-full text-sm text-zinc-700 file:mr-4 file:rounded-md file:border-0 file:bg-zinc-950 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-zinc-800"
+          className="mt-2 block w-full text-sm text-zinc-700 file:mr-4 file:rounded-lg file:border-0 file:bg-green-700 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-green-800"
           name="file"
           required
           type="file"
@@ -36,7 +36,7 @@ export function ProductImageUploadForm({ productId }: { productId: string }) {
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Alt text</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           maxLength={200}
           name="altText"
           placeholder="Describe the image for accessibility"

@@ -16,10 +16,10 @@ export function InventoryStockTable({ stock }: { stock: InventoryStockItem[] }) 
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+    <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-zinc-200 text-sm">
-          <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+        <table className="min-w-full divide-y divide-zinc-100 text-sm">
+          <thead className="bg-zinc-50/80 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">
             <tr>
               <th className="px-5 py-3" scope="col">SKU</th>
               <th className="px-5 py-3" scope="col">Product</th>
@@ -31,7 +31,7 @@ export function InventoryStockTable({ stock }: { stock: InventoryStockItem[] }) 
               <th className="px-5 py-3" scope="col">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200">
+          <tbody className="divide-y divide-zinc-100">
             {stock.map((item) => (
               <tr className="text-zinc-700" key={item.id}>
                 <td className="px-5 py-4 font-medium text-zinc-950">{item.sku}</td>
@@ -79,7 +79,7 @@ export function InventoryLowStockTable({ items }: { items: InventoryStockItem[] 
   return (
     <div className="overflow-hidden rounded-lg border border-amber-200 bg-white">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-zinc-200 text-sm">
+        <table className="min-w-full divide-y divide-zinc-100 text-sm">
           <thead className="bg-amber-50 text-left text-xs font-semibold uppercase tracking-wide text-amber-800">
             <tr>
               <th className="px-5 py-3" scope="col">SKU</th>
@@ -89,7 +89,7 @@ export function InventoryLowStockTable({ items }: { items: InventoryStockItem[] 
               <th className="px-5 py-3" scope="col">Threshold</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200">
+          <tbody className="divide-y divide-zinc-100">
             {items.map((item) => (
               <tr className="text-zinc-700" key={item.id}>
                 <td className="px-5 py-4 font-medium text-zinc-950">{item.sku}</td>
@@ -136,7 +136,7 @@ export function InventoryStockFilters({
       <label className="block flex-1">
         <span className="text-sm font-medium text-zinc-800">Search SKU</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={stockQ}
           name="stockQ"
           placeholder="Filter by SKU"
@@ -146,7 +146,7 @@ export function InventoryStockFilters({
       <label className="block w-full lg:w-56">
         <span className="text-sm font-medium text-zinc-800">Location</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={stockLocation}
           name="stockLocation"
         >
@@ -159,7 +159,7 @@ export function InventoryStockFilters({
         </select>
       </label>
       <button
-        className="inline-flex h-10 items-center justify-center rounded-md bg-zinc-950 px-4 text-sm font-medium text-white"
+        className="inline-flex h-10 items-center justify-center rounded-lg bg-green-700 px-4 text-sm font-medium text-white"
         type="submit"
       >
         Apply

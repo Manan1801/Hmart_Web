@@ -50,7 +50,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Product name</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={product?.name}
             maxLength={200}
             minLength={2}
@@ -63,7 +63,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Slug</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={product?.slug ?? ""}
             name="slug"
             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -76,7 +76,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Description</span>
         <textarea
-          className="mt-2 min-h-24 w-full resize-y rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 min-h-24 w-full resize-y rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={product?.description ?? ""}
           maxLength={5000}
           name="description"
@@ -87,7 +87,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Category</span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={product?.primary_category_id ?? ""}
             name="categoryId"
             required
@@ -106,7 +106,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Brand</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={product?.brand ?? ""}
             maxLength={120}
             name="brand"
@@ -119,7 +119,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Status</span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={product?.status ?? "draft"}
             name="status"
             required
@@ -135,7 +135,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">SKU</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm uppercase outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm uppercase outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={product?.sku ?? ""}
             maxLength={64}
             minLength={2}
@@ -149,7 +149,7 @@ export function ProductForm({ mode, product, categories }: ProductFormProps) {
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Base price</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={
               product?.basePrice === null || product?.basePrice === undefined
                 ? ""

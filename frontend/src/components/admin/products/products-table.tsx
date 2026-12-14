@@ -48,10 +48,10 @@ export function ProductsTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+    <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-zinc-200 text-sm">
-          <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+        <table className="min-w-full divide-y divide-zinc-100 text-sm">
+          <thead className="bg-zinc-50/80 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">
             <tr>
               <th className="px-5 py-3" scope="col">Product</th>
               <th className="px-5 py-3" scope="col">SKU</th>
@@ -62,7 +62,7 @@ export function ProductsTable({
               <th className="px-5 py-3" scope="col">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200">
+          <tbody className="divide-y divide-zinc-100">
             {products.map((product) => (
               <tr className="align-top text-zinc-700" key={product.id}>
                 <td className="px-5 py-4">
@@ -74,7 +74,7 @@ export function ProductsTable({
                     <p className="mt-1 text-xs text-zinc-500">{product.slug}</p>
                   ) : null}
                   {product.featured ? (
-                    <span className="mt-2 inline-flex rounded-full bg-zinc-950 px-2.5 py-1 text-xs font-medium text-white">
+                    <span className="mt-2 inline-flex rounded-full bg-green-700 px-2.5 py-1 text-xs font-medium text-white">
                       Featured
                     </span>
                   ) : null}
@@ -102,7 +102,7 @@ export function ProductsTable({
                     >
                       View details
                     </Link>
-                    <details className="group rounded-md border border-zinc-200">
+                    <details className="group rounded-lg border border-zinc-200">
                       <summary className="cursor-pointer list-none px-3 py-2 text-sm font-medium text-zinc-950">
                         Manage
                       </summary>

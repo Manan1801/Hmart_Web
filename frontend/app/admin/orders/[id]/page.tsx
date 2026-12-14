@@ -11,7 +11,7 @@ import { formatCurrency } from "@/src/lib/storefront/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Order Detail | HMART Admin",
+  title: "Order details",
   description: "Review an order, its payment status, and assign delivery.",
 };
 
@@ -43,7 +43,7 @@ export default async function AdminOrderDetailPage({
     return (
       <>
         <AdminPageHeader description="Order detail" title="Order" />
-        <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
           <h2 className="text-base font-semibold">Unable to load order</h2>
           <p className="mt-2 text-sm leading-6">{error}</p>
         </div>
@@ -70,7 +70,7 @@ export default async function AdminOrderDetailPage({
       />
 
       <nav className="mb-6 text-sm text-zinc-500">
-        <Link className="hover:text-zinc-950" href="/admin/orders">
+        <Link className="hover:text-green-700" href="/admin/orders">
           Orders
         </Link>
         <span className="mx-2">/</span>
@@ -94,11 +94,11 @@ export default async function AdminOrderDetailPage({
             </span>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+          <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
             <div className="border-b border-zinc-200 px-5 py-4">
               <h2 className="text-lg font-semibold text-zinc-950">Items</h2>
             </div>
-            <div className="divide-y divide-zinc-200">
+            <div className="divide-y divide-zinc-100">
               {order.items.map((item) => (
                 <article className="flex justify-between gap-4 p-5" key={item.id}>
                   <div>
@@ -115,7 +115,7 @@ export default async function AdminOrderDetailPage({
             </div>
           </div>
 
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <h2 className="text-lg font-semibold text-zinc-950">Update order status</h2>
             <div className="mt-4">
               <OrderStatusForm orderId={order.id} status={order.status} />
@@ -124,7 +124,7 @@ export default async function AdminOrderDetailPage({
         </section>
 
         <aside className="space-y-6">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <h2 className="text-lg font-semibold text-zinc-950">Totals</h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex justify-between gap-4">
@@ -154,7 +154,7 @@ export default async function AdminOrderDetailPage({
             </dl>
           </div>
 
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <h2 className="text-lg font-semibold text-zinc-950">Delivery</h2>
             {delivery ? (
               <div className="mt-3 space-y-1 text-sm text-zinc-600">
