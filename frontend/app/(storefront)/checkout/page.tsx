@@ -6,7 +6,7 @@ import { getCheckoutData } from "@/src/lib/checkout/checkout";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Checkout | HMART",
+  title: "Checkout",
   description: "Select a shipping address and review your HMART order summary.",
 };
 

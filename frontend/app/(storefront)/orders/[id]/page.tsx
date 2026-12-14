@@ -12,7 +12,7 @@ type OrderDetailPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "Order Details | HMART",
+  title: "Order Details",
   description: "Review HMART order information, purchased items, and totals.",
 };
 

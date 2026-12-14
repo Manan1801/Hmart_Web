@@ -29,12 +29,12 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Product not found | HMART",
+      title: "Product not found",
     };
   }
 
   return {
-    title: `${product.name} | HMART`,
+    title: product.name,
     description:
       product.description ??
       `Shop ${product.name} at HMART. View variants, pricing, and availability.`,
@@ -77,7 +77,7 @@ export default async function ProductDetailPage({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       <nav className="mb-6 text-sm text-zinc-500">
         <Link className="hover:text-zinc-950" href="/">
           Home
@@ -101,20 +101,25 @@ export default async function ProductDetailPage({
         <span className="text-zinc-950">{product.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2">
-        <ProductImageGallery images={product.images} productName={product.name} />
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <ProductImageGallery
+          categoryName={product.categoryName}
+          categorySlug={product.categorySlug}
+          images={product.images}
+          productName={product.name}
+        />
 
         <div className="space-y-6">
           {product.brand ? (
-            <p className="text-sm font-medium uppercase tracking-wide text-zinc-500">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">
               {product.brand}
             </p>
           ) : null}
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">
+            <h1 className="text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-4xl">
               {product.name}
             </h1>
-            <p className="mt-3 text-lg font-medium text-zinc-950">
+            <p className="mt-3 text-lg font-semibold text-zinc-600">
               {formatPriceRange(product.minPrice, product.maxPrice)}
             </p>
           </div>
@@ -150,7 +155,7 @@ export default async function ProductDetailPage({
 
       <section className="mt-12 space-y-4">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-950">
             Available variants
           </h2>
           <p className="mt-2 text-sm text-zinc-600">
@@ -163,8 +168,8 @@ export default async function ProductDetailPage({
       {related.products.length > 0 ? (
         <section className="mt-12 space-y-6">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
-              Related products
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-950">
+              You may also like
             </h2>
             <p className="mt-2 text-sm text-zinc-600">
               More items from {product.categoryName}.

@@ -12,6 +12,7 @@ export type CategoryRow = {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+  image_url?: string | null;
 };
 
 export type CategoryOption = {
@@ -45,24 +46,32 @@ export async function getCategories({
   const to = from + CATEGORIES_PAGE_SIZE - 1;
   const normalizedSearch = normalizeSearch(search);
 
-  let query = supabase
-    .from("categories")
-    .select(
-      "id, parent_id, name, slug, description, sort_order, is_active, created_at, updated_at",
-      { count: "exact" },
-    )
-    .is("deleted_at", null)
-    .order("sort_order", { ascending: true })
-    .order("name", { ascending: true })
-    .range(from, to);
+  const columns =
+    "id, parent_id, name, slug, description, sort_order, is_active, created_at, updated_at";
 
-  if (normalizedSearch) {
-    query = query.or(
-      `name.ilike.%${normalizedSearch}%,slug.ilike.%${normalizedSearch}%`,
-    );
+  const run = (selectColumns: string) => {
+    let query = supabase
+      .from("categories")
+      .select(selectColumns, { count: "exact" })
+      .is("deleted_at", null)
+      .order("sort_order", { ascending: true })
+      .order("name", { ascending: true })
+      .range(from, to);
+
+    if (normalizedSearch) {
+      query = query.or(
+        `name.ilike.%${normalizedSearch}%,slug.ilike.%${normalizedSearch}%`,
+      );
+    }
+
+    return query.returns<CategoryRow[]>();
+  };
+
+  // image_url exists once the category image migration has been applied.
+  let { data, count, error } = await run(`${columns}, image_url`);
+  if (error && /image_url/i.test(error.message)) {
+    ({ data, count, error } = await run(columns));
   }
-
-  const { data, count, error } = await query.returns<CategoryRow[]>();
 
   if (error) {
     return {

@@ -5,7 +5,7 @@ import { requireUser } from "@/src/lib/auth/session";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "My Profile | HMART",
+  title: "My Profile",
   description: "View and manage your HMART account.",
 };
 

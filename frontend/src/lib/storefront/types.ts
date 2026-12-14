@@ -9,6 +9,7 @@ export type StorefrontCategory = {
   slug: string;
   description: string | null;
   imageUrl: string | null;
+  parentId: string | null;
 };
 
 export type StorefrontProductCard = {

@@ -6,7 +6,7 @@ import { getPersistentCart } from "@/src/lib/storefront/cart";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cart | HMART",
+  title: "Cart",
   description: "Review your HMART cart, update quantities, and check subtotal.",
 };
 
