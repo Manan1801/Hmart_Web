@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "@/src/lib/api/client";
+import {
+  getAdminInquiriesAction,
+  updateInquiryStatusAction,
+} from "@/src/lib/admin/inquiry-actions";
 import { AdminPageHeader } from "@/src/components/admin/admin-page-header";
 
 const statusColors: Record<string, string> = {
@@ -18,20 +21,21 @@ export default function AdminInquiriesPage() {
 
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "inquiries", filter],
-    queryFn: () =>
-      api
-        .get("/admin/inquiries", { params: filter ? { status: filter } : undefined })
-        .then((r) => r.data),
+    queryFn: () => getAdminInquiriesAction({ status: filter || undefined }),
   });
 
   const updateStatus = useMutation({
-    mutationFn: ({ id, status }: { id: string; status: string }) =>
-      api.patch(`/admin/inquiries/${id}/status`, { status }).then((r) => r.data),
+    mutationFn: async ({ id, status }: { id: string; status: string }) => {
+      const result = await updateInquiryStatusAction({ id, status });
+      if (result.error) throw new Error(result.error);
+      return result;
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "inquiries"] }),
   });
 
-  const inquiries = data?.data?.inquiries ?? [];
-  const totalCount = data?.data?.totalCount ?? 0;
+  const inquiries = data?.inquiries ?? [];
+  const totalCount = data?.totalCount ?? 0;
+  const loadError = data?.error ?? (updateStatus.error ? updateStatus.error.message : null);
 
   return (
     <>
@@ -56,6 +60,10 @@ export default function AdminInquiriesPage() {
         <span className="ml-auto text-xs text-zinc-500">{totalCount} total</span>
       </div>
 
+      {loadError ? (
+        <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{loadError}</p>
+      ) : null}
+
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
@@ -68,7 +76,7 @@ export default function AdminInquiriesPage() {
         </div>
       ) : (
         <div className="space-y-3">
-          {inquiries.map((inquiry: any) => (
+          {inquiries.map((inquiry) => (
             <div className="rounded-lg border border-zinc-200 bg-white p-5" key={inquiry.id}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">

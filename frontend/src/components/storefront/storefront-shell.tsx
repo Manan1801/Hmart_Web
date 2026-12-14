@@ -6,8 +6,9 @@ import Link from "next/link";
 import { LogoutButton } from "@/src/components/auth/logout-button";
 import { useAuth } from "@/src/hooks/use-auth";
 import { readLocalCart, subscribeToCartCount, broadcastCartCount } from "@/src/lib/storefront/cart-storage";
-import { getCurrentCartAction, hydrateLocalCartAction, addCartItemAction, updateCartItemQuantityAction } from "@/src/lib/storefront/cart-actions";
-import type { StorefrontCategory } from "@/src/lib/storefront/types";
+import { getCurrentCartAction, hydrateLocalCartAction, updateCartItemQuantityAction } from "@/src/lib/storefront/cart-actions";
+import type { StorefrontDepartment } from "@/src/lib/storefront/categories";
+import { CategoryArt } from "@/src/components/storefront/category-art";
 import type { CartDisplayItem } from "@/src/lib/storefront/cart-types";
 import { formatCurrency } from "@/src/lib/storefront/format";
 
@@ -33,6 +34,30 @@ function XIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </svg>
+  );
+}
+
+function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" />
+    </svg>
+  );
+}
+
+function ChevronDownIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+    </svg>
+  );
+}
+
+function GridIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
     </svg>
   );
 }
@@ -90,9 +115,7 @@ function CartItemRow({
             src={item.imageUrl}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-green-700 to-emerald-800 text-xs font-bold text-white/40">
-            HM
-          </div>
+          <CategoryArt className="h-full w-full" name={item.categoryName || item.productName} slug={null} variant="square" />
         )}
       </div>
       <div className="min-w-0 flex-1">
@@ -149,11 +172,11 @@ function CartPanelSkeleton() {
 // ─── Main header ──────────────────────────────────────────────────────────────
 
 export function StorefrontHeader({
-  categories,
+  departments,
   userEmail,
   userName,
 }: {
-  categories: StorefrontCategory[];
+  departments: StorefrontDepartment[];
   userEmail: string | null;
   userName?: string | null;
 }) {
@@ -398,99 +421,219 @@ export function StorefrontHeader({
         )}
       </aside>
 
-      {/* ── Floating cart pill (hides on /cart) ────────────────────────────── */}
-      {pathname !== "/cart" && (
+      {/* ── Floating cart pill (mobile only, hidden on /cart) ─────────────── */}
+      {pathname !== "/cart" && cartCount > 0 && (
         <button
-          aria-label={`Cart${cartCount > 0 ? `, ${cartCount} item${cartCount !== 1 ? "s" : ""}` : ""}`}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-green-600 to-emerald-600 px-5 py-3 text-white shadow-lg shadow-green-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-95"
+          aria-label={`Cart, ${cartCount} item${cartCount !== 1 ? "s" : ""}`}
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-green-600 to-emerald-600 px-5 py-3 text-white shadow-lg shadow-green-900/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-95 md:hidden"
           onClick={openCart}
+          type="button"
         >
           <CartIcon className="size-5" />
           <span className="text-sm font-semibold">Cart</span>
-          {cartCount > 0 && (
-            <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-bold leading-none text-white">
-              {cartCount > 99 ? "99+" : cartCount}
-            </span>
-          )}
+          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold leading-none text-emerald-950">
+            {cartCount > 99 ? "99+" : cartCount}
+          </span>
         </button>
       )}
 
+      {/* ── Announcement strip ────────────────────────────────────────────── */}
+      <div className="bg-emerald-950 text-emerald-100">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
+          <p className="truncate">
+            <span className="font-semibold text-amber-300">HMART</span>
+            <span className="mx-2 text-emerald-700">|</span>
+            Housekeeping, stationery, safety, security, pantry &amp; sports supplies in one place
+          </p>
+          <div className="hidden shrink-0 items-center gap-4 sm:flex">
+            <Link className="transition-colors hover:text-white" href="/orders">Track order</Link>
+            <Link className="transition-colors hover:text-white" href="/contact">Help &amp; support</Link>
+          </div>
+        </div>
+      </div>
+
       {/* ── Navbar ────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <Link className="shrink-0" href="/">
+      <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)] backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6 lg:px-8">
+          <Link aria-label="HMART home" className="shrink-0" href="/">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="H-MART" className="h-11 w-auto sm:h-12" src="/logo.png" />
+            <img alt="H-MART" className="h-10 w-auto sm:h-12" src="/logo.png" />
           </Link>
 
-          <form action="/products" className="mx-2 flex flex-1 gap-2">
-            <label className="flex-1">
+          <form action="/products" className="hidden flex-1 md:flex" role="search">
+            <label className="relative flex-1">
               <span className="sr-only">Search products</span>
+              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-zinc-400" />
               <input
-                className="h-10 w-full rounded-full border border-zinc-300 bg-zinc-50 px-5 text-sm text-zinc-950 outline-none placeholder:text-zinc-400 transition-all focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                className="h-11 w-full rounded-l-full border border-r-0 border-zinc-200 bg-zinc-50 pl-11 pr-4 text-sm text-zinc-950 outline-none transition-all placeholder:text-zinc-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
                 name="q"
-                placeholder="Search products, brands, or SKUs…"
+                placeholder="Search for mops, pens, helmets, coffee…"
                 type="search"
               />
             </label>
             <button
-              className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-green-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+              className="inline-flex h-11 shrink-0 items-center justify-center rounded-r-full bg-green-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-green-700"
               type="submit"
             >
               Search
             </button>
           </form>
 
-          {/* Navbar cart icon */}
-          <button
-            aria-label={`Cart${cartCount > 0 ? ` (${cartCount})` : ""}`}
-            className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
-            onClick={openCart}
-            title="Cart"
-          >
-            <CartIcon className="size-6" />
-            {cartCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-0.5 text-[10px] font-bold leading-none text-white">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            )}
-          </button>
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <button
+              aria-label={`Cart${cartCount > 0 ? ` (${cartCount})` : ""}`}
+              className="relative inline-flex h-11 items-center gap-2 rounded-full px-3 text-zinc-700 transition-colors hover:bg-green-50 hover:text-green-700"
+              onClick={openCart}
+              title="Cart"
+              type="button"
+            >
+              <CartIcon className="size-6" />
+              <span className="hidden text-sm font-semibold lg:inline">Cart</span>
+              {cartCount > 0 && (
+                <span className="absolute left-7 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </button>
 
-          {/* Profile avatar (logged in) / hamburger (logged out) */}
-          {userEmail ? (
-            <button
-              aria-label="Account"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700 transition-colors hover:bg-green-200"
-              onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
-              title={userName ?? userEmail}
-            >
-              {(userName ?? userEmail).charAt(0).toUpperCase()}
-            </button>
-          ) : (
-            <button
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
-              onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
-              title="Menu"
-            >
-              <MenuIcon className="size-6" />
-            </button>
-          )}
+            {userEmail ? (
+              <button
+                aria-label="Account"
+                className="inline-flex h-11 items-center gap-2 rounded-full pl-1 pr-1 text-sm font-semibold text-zinc-700 transition-colors hover:bg-green-50 lg:pr-3"
+                onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
+                title={userName ?? userEmail}
+                type="button"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-green-500 to-emerald-700 text-sm font-bold text-white">
+                  {(userName ?? userEmail).charAt(0).toUpperCase()}
+                </span>
+                <span className="hidden max-w-[120px] truncate lg:inline">
+                  {userName ?? userEmail.split("@")[0]}
+                </span>
+              </button>
+            ) : (
+              <>
+                <Link
+                  className="hidden h-10 items-center rounded-full bg-green-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-green-700 sm:inline-flex"
+                  href="/login"
+                >
+                  Sign in
+                </Link>
+                <button
+                  aria-label="Menu"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-green-50 hover:text-green-700"
+                  onClick={() => { setCartOpen(false); setSidebarOpen(true); }}
+                  title="Menu"
+                  type="button"
+                >
+                  <MenuIcon className="size-6" />
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Category pills */}
-        {categories.length > 0 && (
+        {/* Mobile search */}
+        <form action="/products" className="flex gap-2 px-4 pb-3 md:hidden" role="search">
+          <label className="relative flex-1">
+            <span className="sr-only">Search products</span>
+            <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-400" />
+            <input
+              className="h-10 w-full rounded-full border border-zinc-200 bg-zinc-50 pl-10 pr-4 text-sm outline-none focus:border-green-500 focus:bg-white"
+              name="q"
+              placeholder="Search products…"
+              type="search"
+            />
+          </label>
+        </form>
+
+        {/* Department navigation */}
+        {departments.length > 0 && (
           <div className="border-t border-zinc-100">
+            {/* Desktop: departments with hover / focus dropdowns */}
             <nav
-              aria-label="Categories"
-              className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              aria-label="Departments"
+              className="mx-auto hidden max-w-7xl items-center gap-1 px-4 sm:px-6 lg:flex lg:px-8"
             >
-              {categories.map((category) => (
+              <Link
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:text-green-700"
+                href="/products"
+              >
+                <GridIcon className="size-4" />
+                All products
+              </Link>
+              {departments.map((department) => (
+                <div className="group relative" key={department.id}>
+                  <Link
+                    className="inline-flex items-center gap-1 rounded-full px-3.5 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:text-green-700 group-focus-within:text-green-700"
+                    href={`/products?category=${encodeURIComponent(department.slug)}`}
+                  >
+                    {department.name}
+                    {department.children.length > 0 && (
+                      <ChevronDownIcon className="size-3.5 opacity-60 transition-transform group-hover:rotate-180" />
+                    )}
+                  </Link>
+                  {department.children.length > 0 && (
+                    <div className="invisible absolute left-0 top-full z-40 w-[420px] translate-y-1 pt-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                      <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl shadow-zinc-900/10">
+                        <Link
+                          className="relative block h-24 overflow-hidden"
+                          href={`/products?category=${encodeURIComponent(department.slug)}`}
+                        >
+                          {department.imageUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img alt="" className="h-full w-full object-cover" src={department.imageUrl} />
+                          ) : (
+                            <CategoryArt className="h-full w-full" name={department.name} slug={department.slug} />
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
+                          <div className="absolute inset-y-0 left-5 flex flex-col justify-center text-white">
+                            <p className="text-base font-bold">{department.name}</p>
+                            <p className="text-xs text-white/80">Shop the full department →</p>
+                          </div>
+                        </Link>
+                        <div className="grid grid-cols-2 gap-1 p-2">
+                          {department.children.map((child) => (
+                            <Link
+                              className="flex items-center gap-3 rounded-xl p-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-green-50 hover:text-green-800"
+                              href={`/products?category=${encodeURIComponent(child.slug)}`}
+                              key={child.id}
+                            >
+                              <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg">
+                                <CategoryArt className="h-full w-full" name={child.name} slug={child.slug} variant="square" />
+                              </span>
+                              <span className="line-clamp-2 leading-tight">{child.name}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </nav>
+
+            {/* Mobile / tablet: scrollable department chips */}
+            <nav
+              aria-label="Departments"
+              className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-2.5 lg:hidden"
+            >
+              <Link
+                className="inline-flex shrink-0 items-center rounded-full bg-green-600 px-3.5 py-1.5 text-xs font-semibold text-white"
+                href="/products"
+              >
+                All
+              </Link>
+              {departments.map((department) => (
                 <Link
-                  className="inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-green-50 hover:text-green-700"
-                  href={`/products?category=${encodeURIComponent(category.slug)}`}
-                  key={category.id}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-zinc-200 bg-white py-1 pl-1 pr-3.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-green-300 hover:text-green-700"
+                  href={`/products?category=${encodeURIComponent(department.slug)}`}
+                  key={department.id}
                 >
-                  {category.name}
+                  <span className="h-6 w-6 overflow-hidden rounded-full">
+                    <CategoryArt className="h-full w-full" name={department.name} slug={department.slug} variant="square" />
+                  </span>
+                  {department.name}
                 </Link>
               ))}
             </nav>
@@ -501,36 +644,101 @@ export function StorefrontHeader({
   );
 }
 
-export function StorefrontFooter({ userEmail }: { userEmail: string | null }) {
+export function StorefrontFooter({
+  departments,
+  userEmail,
+}: {
+  departments: StorefrontDepartment[];
+  userEmail: string | null;
+}) {
+  const linkClass = "text-sm text-emerald-100/70 transition-colors hover:text-white";
+
   return (
     <footer className="mt-auto bg-emerald-950 text-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:px-8">
-        <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="H-MART" className="h-10 w-auto brightness-0 invert" src="/logo.png" />
-          <p className="mt-3 max-w-xs text-sm leading-6 text-emerald-300/70">
-            Your neighborhood store for groceries, household essentials, and everyday needs.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm text-emerald-300/70 sm:flex sm:flex-wrap sm:gap-5">
-          <Link className="transition-colors hover:text-white" href="/products">Products</Link>
-          <Link className="transition-colors hover:text-white" href="/cart">Cart</Link>
-          {userEmail ? (
-            <>
-              <Link className="transition-colors hover:text-white" href="/account">Account</Link>
-              <Link className="transition-colors hover:text-white" href="/orders">Orders</Link>
-              <LogoutButton className="text-left text-sm text-emerald-300/70 transition-colors hover:text-white" label="Sign out" />
-            </>
-          ) : (
-            <>
-              <Link className="transition-colors hover:text-white" href="/login">Sign in</Link>
-              <Link className="transition-colors hover:text-white" href="/signup">Create account</Link>
-            </>
-          )}
+      {/* Trust strip */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {[
+            { title: "Wide range", desc: "Six departments, one checkout", d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" },
+            { title: "Live stock", desc: "Availability checked as you shop", d: "m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" },
+            { title: "Secure payments", desc: "Pay safely with Razorpay", d: "M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" },
+            { title: "Order tracking", desc: "Follow every order to your door", d: "M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" },
+          ].map((item) => (
+            <div className="flex items-center gap-3" key={item.title}>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                <svg className="size-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                  <path d={item.d} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-sm font-semibold">{item.title}</p>
+                <p className="text-xs text-emerald-100/60">{item.desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="border-t border-emerald-800 py-4 text-center text-xs text-emerald-600/50">
-        © 2025 HMART. All rights reserved.
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+        <div>
+          <div className="inline-flex rounded-xl bg-white px-3 py-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="H-MART" className="h-9 w-auto" src="/logo.png" />
+          </div>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-emerald-100/70">
+            Your complete supply partner for housekeeping, stationery, safety, security, office pantry and sports essentials.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-widest text-amber-300">Shop</h3>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link className={linkClass} href="/products">All products</Link></li>
+            {departments.slice(0, 6).map((department) => (
+              <li key={department.id}>
+                <Link className={linkClass} href={`/products?category=${encodeURIComponent(department.slug)}`}>
+                  {department.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-widest text-amber-300">Account</h3>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link className={linkClass} href="/cart">Cart</Link></li>
+            {userEmail ? (
+              <>
+                <li><Link className={linkClass} href="/account">My profile</Link></li>
+                <li><Link className={linkClass} href="/orders">My orders</Link></li>
+                <li><LogoutButton className={`${linkClass} text-left`} label="Sign out" /></li>
+              </>
+            ) : (
+              <>
+                <li><Link className={linkClass} href="/login">Sign in</Link></li>
+                <li><Link className={linkClass} href="/signup">Create account</Link></li>
+              </>
+            )}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-widest text-amber-300">Help</h3>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link className={linkClass} href="/about">About HMART</Link></li>
+            <li><Link className={linkClass} href="/contact">Contact us</Link></li>
+            <li><Link className={linkClass} href="/refund-policy">Refund policy</Link></li>
+            <li><Link className={linkClass} href="/orders">Track an order</Link></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-emerald-100/50 sm:flex-row sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} HMART. All rights reserved.</p>
+          <p>Supplies for homes, offices &amp; facilities.</p>
+        </div>
       </div>
     </footer>
   );

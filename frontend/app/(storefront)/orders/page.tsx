@@ -7,7 +7,7 @@ import { formatCurrency } from "@/src/lib/storefront/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Orders | HMART",
+  title: "Orders",
   description: "View your HMART order history.",
 };
 

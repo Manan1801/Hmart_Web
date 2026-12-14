@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CategoryArt } from "@/src/components/storefront/category-art";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/src/hooks/use-auth";
 import {
@@ -82,9 +83,7 @@ function CartLineItem({
             src={item.imageUrl}
           />
         ) : (
-          <div className="flex aspect-square items-center justify-center text-sm text-zinc-500">
-            No image
-          </div>
+          <CategoryArt className="aspect-square h-full w-full" name={item.categoryName || item.productName} slug={null} variant="square" />
         )}
       </Link>
 

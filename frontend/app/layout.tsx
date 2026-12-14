@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "HMART | Shop Groceries & Essentials",
+    default: "HMART | Your Complete Supply Partner",
     template: "%s | HMART",
   },
   description:
-    "Shop groceries, household essentials, and everyday products from HMART.",
+    "Shop housekeeping, stationery, safety, security, office pantry and sports supplies from HMART.",
 };
 
 export default function RootLayout({

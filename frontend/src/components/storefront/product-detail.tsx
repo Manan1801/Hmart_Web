@@ -10,13 +10,18 @@ import type {
   StorefrontProductVariant,
 } from "@/src/lib/storefront/types";
 import { formatCurrency } from "@/src/lib/storefront/format";
+import { CategoryArt } from "@/src/components/storefront/category-art";
 
 export function ProductImageGallery({
   images,
   productName,
+  categoryName,
+  categorySlug,
 }: {
   images: StorefrontProductImage[];
   productName: string;
+  categoryName?: string;
+  categorySlug?: string | null;
 }) {
   const [selectedId, setSelectedId] = useState(
     images.find((image) => image.isPrimary)?.id ?? images[0]?.id ?? "",
@@ -26,15 +31,20 @@ export function ProductImageGallery({
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-square items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-100 text-sm text-zinc-500">
-        No images available
+      <div className="overflow-hidden rounded-3xl border border-zinc-200/80 shadow-sm">
+        <CategoryArt
+          className="aspect-square h-full w-full"
+          name={`${categoryName ?? ""} ${productName}`}
+          slug={categorySlug ?? null}
+          variant="square"
+        />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
+      <div className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
         {selectedImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -49,7 +59,7 @@ export function ProductImageGallery({
         <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
           {images.map((image) => (
             <button
-              className={`overflow-hidden rounded-lg border ${
+              className={`overflow-hidden rounded-xl border bg-white ${
                 image.id === selectedImage?.id
                   ? "border-green-600 ring-2 ring-green-600"
                   : "border-zinc-200"
@@ -84,7 +94,7 @@ export function ProductVariantList({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-zinc-200">
+    <div className="overflow-x-auto rounded-2xl border border-zinc-200/80 bg-white">
       <table className="min-w-full divide-y divide-zinc-200 text-sm">
         <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
           <tr>
@@ -199,12 +209,22 @@ export function ProductAddToCartPanel({
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-5">
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_120px]">
+    <div className="rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-sm sm:p-6">
+      {selectedVariant ? (
+        <p className="mb-5 text-3xl font-extrabold tracking-tight text-zinc-950">
+          {formatCurrency(selectedVariant.price * Math.max(quantity, 1))}
+          {quantity > 1 ? (
+            <span className="ml-2 text-sm font-medium text-zinc-500">
+              ({formatCurrency(selectedVariant.price)} each)
+            </span>
+          ) : null}
+        </p>
+      ) : null}
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Variant</span>
           <select
-            className="mt-2 h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600"
+            className="mt-2 h-11 w-full rounded-xl border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600"
             onChange={(event) => {
               setSelectedVariantId(event.target.value);
               setQuantity(1);
@@ -222,22 +242,43 @@ export function ProductAddToCartPanel({
           </select>
         </label>
 
-        <label className="block">
+        <div>
           <span className="text-sm font-medium text-zinc-800">Quantity</span>
-          <input
-            className="mt-2 h-11 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 disabled:bg-zinc-100"
-            disabled={!selectedVariant?.inStock}
-            max={Math.max(maxQuantity, 1)}
-            min={1}
-            onChange={(event) => {
-              const nextQuantity = Number.parseInt(event.target.value, 10);
-              setQuantity(Number.isFinite(nextQuantity) ? nextQuantity : 1);
-              setMessage(null);
-            }}
-            type="number"
-            value={quantity}
-          />
-        </label>
+          <div className="mt-2 flex h-11 items-center rounded-xl border border-zinc-300">
+            <button
+              aria-label="Decrease quantity"
+              className="flex h-full w-10 items-center justify-center text-lg text-zinc-600 transition-colors hover:text-green-700 disabled:opacity-40"
+              disabled={!selectedVariant?.inStock || quantity <= 1}
+              onClick={() => { setQuantity((q) => Math.max(1, q - 1)); setMessage(null); }}
+              type="button"
+            >
+              −
+            </button>
+            <input
+              aria-label="Quantity"
+              className="h-full w-full min-w-0 bg-transparent text-center text-sm font-semibold outline-none [appearance:textfield] disabled:text-zinc-400 [&::-webkit-inner-spin-button]:appearance-none"
+              disabled={!selectedVariant?.inStock}
+              max={Math.max(maxQuantity, 1)}
+              min={1}
+              onChange={(event) => {
+                const nextQuantity = Number.parseInt(event.target.value, 10);
+                setQuantity(Number.isFinite(nextQuantity) ? nextQuantity : 1);
+                setMessage(null);
+              }}
+              type="number"
+              value={quantity}
+            />
+            <button
+              aria-label="Increase quantity"
+              className="flex h-full w-10 items-center justify-center text-lg text-zinc-600 transition-colors hover:text-green-700 disabled:opacity-40"
+              disabled={!selectedVariant?.inStock || quantity >= maxQuantity}
+              onClick={() => { setQuantity((q) => Math.min(maxQuantity, q + 1)); setMessage(null); }}
+              type="button"
+            >
+              +
+            </button>
+          </div>
+        </div>
       </div>
 
       {selectedVariant ? (
@@ -250,7 +291,7 @@ export function ProductAddToCartPanel({
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
-          className="inline-flex h-11 items-center justify-center rounded-full bg-green-600 px-5 text-sm font-medium text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-zinc-300"
+          className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-green-600 px-6 text-sm font-bold text-white shadow-lg shadow-green-600/20 transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:shadow-none"
           disabled={isLoading || isPending || !canAdd}
           onClick={handleAddToCart}
           type="button"
@@ -262,7 +303,7 @@ export function ProductAddToCartPanel({
               : "Add to cart"}
         </button>
         <Link
-          className="inline-flex h-11 items-center justify-center rounded-md border border-zinc-300 px-5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+          className="inline-flex h-12 items-center justify-center rounded-full border border-zinc-300 px-6 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-50"
           href="/cart"
         >
           View cart
@@ -271,7 +312,7 @@ export function ProductAddToCartPanel({
 
       {message ? (
         <p
-          className={`mt-4 rounded-md px-3 py-2 text-sm ${
+          className={`mt-4 rounded-xl px-3 py-2 text-sm ${
             message.status === "success"
               ? "bg-emerald-50 text-emerald-700"
               : "bg-red-50 text-red-700"

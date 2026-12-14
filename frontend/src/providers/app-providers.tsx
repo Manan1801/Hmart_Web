@@ -2,20 +2,14 @@
 
 import { Provider as ReduxProvider } from "react-redux";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { store } from "../store";
-import { refreshThunk } from "../store/auth-slice";
 
-function AuthInitializer({ children }: { children: React.ReactNode }) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    store.dispatch(refreshThunk()).finally(() => setReady(true));
-  }, []);
-
-  if (!ready) return null;
-  return <>{children}</>;
-}
+// Note: the storefront and admin use Supabase auth (see useAuth). The delivery
+// portal restores its own Express API session in app/delivery/layout.tsx.
+// Rendering is no longer blocked on an Express /auth/refresh call, which left
+// the server-rendered HTML empty and the site blank whenever that API was slow
+// or unreachable.
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -34,7 +28,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <ReduxProvider store={store}>
       <QueryClientProvider client={queryClient}>
-        <AuthInitializer>{children}</AuthInitializer>
+        {children}
       </QueryClientProvider>
     </ReduxProvider>
   );

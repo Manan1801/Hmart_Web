@@ -20,6 +20,7 @@ type CategoryMutationInput = {
   parent_id: string | null;
   sort_order: number;
   is_active: boolean;
+  image_url: string | null;
 };
 
 type CategoryValidationResult =
@@ -135,8 +136,16 @@ function validateCategoryForm(
       parent_id: parentId,
       sort_order: sortOrder,
       is_active: isActive,
+      image_url: imageUrl || null,
     },
   };
+}
+
+const IMAGE_COLUMN_MISSING =
+  "Category saved, but the image URL was not stored. Apply the supabase migration 20261214100000_category_image_url.sql to enable category images.";
+
+function isMissingImageColumn(message: string | undefined) {
+  return Boolean(message && /image_url/i.test(message));
 }
 
 function revalidateCategoryPaths() {
@@ -157,7 +166,15 @@ export async function createCategoryAction(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.from("categories").insert(validation.data);
+  let { error } = await supabase.from("categories").insert(validation.data);
+  let note = "";
+
+  if (error && isMissingImageColumn(error.message)) {
+    const { image_url: _ignored, ...withoutImage } = validation.data;
+    void _ignored;
+    ({ error } = await supabase.from("categories").insert(withoutImage));
+    if (validation.data.image_url) note = IMAGE_COLUMN_MISSING;
+  }
 
   if (error) {
     return { status: "error", message: error.message };
@@ -165,7 +182,7 @@ export async function createCategoryAction(
 
   revalidateCategoryPaths();
 
-  return { status: "success", message: "Category created." };
+  return { status: "success", message: note || "Category created." };
 }
 
 export async function updateCategoryAction(
@@ -185,10 +202,18 @@ export async function updateCategoryAction(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase
+  let { error } = await supabase
     .from("categories")
     .update(validation.data)
     .eq("id", id);
+  let note = "";
+
+  if (error && isMissingImageColumn(error.message)) {
+    const { image_url: _ignored, ...withoutImage } = validation.data;
+    void _ignored;
+    ({ error } = await supabase.from("categories").update(withoutImage).eq("id", id));
+    if (validation.data.image_url) note = IMAGE_COLUMN_MISSING;
+  }
 
   if (error) {
     return { status: "error", message: error.message };
@@ -196,7 +221,7 @@ export async function updateCategoryAction(
 
   revalidateCategoryPaths();
 
-  return { status: "success", message: "Category updated." };
+  return { status: "success", message: note || "Category updated." };
 }
 
 export async function deleteCategoryAction(

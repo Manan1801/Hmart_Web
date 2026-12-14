@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | HMART",
+  title: "Refund Policy",
   description: "HMART refund and return policy for all products.",
 };
 

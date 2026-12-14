@@ -80,14 +80,21 @@ async function getProductIdsBySku(search: string) {
   return Array.from(new Set((data ?? []).map((row) => row.product_id)));
 }
 
-async function getProductIdsByPriceRange(minPrice: number, maxPrice: number) {
+async function getProductIdsByPriceRange(
+  minPrice: number | null,
+  maxPrice: number | null,
+) {
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from("product_variants")
-    .select("product_id, price, is_active")
-    .gte("price", minPrice)
-    .lte("price", maxPrice)
-    .returns<Array<{ product_id: string; price: number; is_active: boolean | null }>>();
+    .select("product_id, price, is_active");
+
+  if (minPrice !== null) query = query.gte("price", minPrice);
+  if (maxPrice !== null) query = query.lte("price", maxPrice);
+
+  const { data } = await query.returns<
+    Array<{ product_id: string; price: number; is_active: boolean | null }>
+  >();
 
   const productIds = new Set<string>();
 
@@ -98,6 +105,25 @@ async function getProductIdsByPriceRange(minPrice: number, maxPrice: number) {
   }
 
   return Array.from(productIds);
+}
+
+async function getMinPriceByProductId(productIds: string[]) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("product_variants")
+    .select("product_id, price, is_active")
+    .in("product_id", productIds)
+    .returns<Array<{ product_id: string; price: number; is_active: boolean | null }>>();
+
+  const minPrice = new Map<string, number>();
+  for (const row of data ?? []) {
+    if (row.is_active === false) continue;
+    const current = minPrice.get(row.product_id);
+    if (current === undefined || row.price < current) {
+      minPrice.set(row.product_id, row.price);
+    }
+  }
+  return minPrice;
 }
 
 async function enrichProductCards(
@@ -210,105 +236,160 @@ async function enrichProductCards(
     });
 }
 
+export type StorefrontSort =
+  | "newest"
+  | "price-asc"
+  | "price-desc"
+  | "name-asc"
+  | "name-desc";
+
+export const STOREFRONT_SORT_OPTIONS: Array<{ value: StorefrontSort; label: string }> = [
+  { value: "newest", label: "Newest first" },
+  { value: "price-asc", label: "Price: low to high" },
+  { value: "price-desc", label: "Price: high to low" },
+  { value: "name-asc", label: "Name: A to Z" },
+  { value: "name-desc", label: "Name: Z to A" },
+];
+
+export function parseStorefrontSort(value: string): StorefrontSort {
+  return STOREFRONT_SORT_OPTIONS.some((option) => option.value === value)
+    ? (value as StorefrontSort)
+    : "newest";
+}
+
+const PRODUCT_COLUMNS =
+  "id, primary_category_id, name, slug, description, brand, status, created_at";
+
 export async function getStorefrontCatalog({
   categorySlug,
   maxPrice,
   minPrice,
   page,
   search,
+  sort = "newest",
 }: {
   categorySlug: string;
   maxPrice: number | null;
   minPrice: number | null;
   page: number;
   search: string;
+  sort?: StorefrontSort;
 }): Promise<StorefrontCatalogResult> {
   const supabase = await createClient();
   const safePage = Number.isFinite(page) && page > 0 ? page : 1;
   const from = (safePage - 1) * STOREFRONT_PRODUCTS_PAGE_SIZE;
   const to = from + STOREFRONT_PRODUCTS_PAGE_SIZE - 1;
   const normalizedSearch = normalizeSearch(search);
+  const empty = (error: string | null = null): StorefrontCatalogResult => ({
+    products: [],
+    totalCount: 0,
+    page: safePage,
+    pageSize: STOREFRONT_PRODUCTS_PAGE_SIZE,
+    error,
+  });
 
-  let categoryId: string | null = null;
+  let categoryIds: string[] | null = null;
 
   if (categorySlug) {
-    const { category, error } = await getCategoryBySlug(categorySlug);
+    const { category, childIds, error } = await getCategoryBySlug(categorySlug);
 
-    if (error) {
-      return {
-        products: [],
-        totalCount: 0,
-        page: safePage,
-        pageSize: STOREFRONT_PRODUCTS_PAGE_SIZE,
-        error,
-      };
-    }
+    if (error) return empty(error);
+    if (!category) return empty();
 
-    if (!category) {
-      return {
-        products: [],
-        totalCount: 0,
-        page: safePage,
-        pageSize: STOREFRONT_PRODUCTS_PAGE_SIZE,
-        error: null,
-      };
-    }
-
-    categoryId = category.id;
+    // A department (e.g. "Housekeeping") includes all of its sub-categories.
+    categoryIds = [category.id, ...childIds];
   }
 
   const skuProductIds = await getProductIdsBySku(normalizedSearch);
   let priceFilteredProductIds: string[] | null = null;
 
-  if (minPrice !== null && maxPrice !== null) {
+  if (minPrice !== null || maxPrice !== null) {
     priceFilteredProductIds = await getProductIdsByPriceRange(minPrice, maxPrice);
 
-    if (priceFilteredProductIds.length === 0) {
-      return {
-        products: [],
-        totalCount: 0,
-        page: safePage,
-        pageSize: STOREFRONT_PRODUCTS_PAGE_SIZE,
-        error: null,
-      };
+    if (priceFilteredProductIds.length === 0) return empty();
+  }
+
+  // Builds the filtered product query with the requested columns.
+  const buildQuery = (columns: string, withCount: boolean) => {
+    let query = supabase
+      .from("products")
+      .select(columns, withCount ? { count: "exact" } : undefined)
+      .eq("status", "active")
+      .is("deleted_at", null)
+      .not("slug", "is", null);
+
+    if (categoryIds) query = query.in("primary_category_id", categoryIds);
+    if (normalizedSearch) {
+      query = query.or(buildProductSearchFilter(normalizedSearch, skuProductIds));
     }
-  }
+    if (priceFilteredProductIds) query = query.in("id", priceFilteredProductIds);
 
-  let query = supabase
-    .from("products")
-    .select(
-      "id, primary_category_id, name, slug, description, brand, status, created_at",
-      { count: "exact" },
-    )
-    .eq("status", "active")
-    .is("deleted_at", null)
-    .not("slug", "is", null)
-    .order("created_at", { ascending: false })
-    .range(from, to);
+    return query;
+  };
 
-  if (categoryId) {
-    query = query.eq("primary_category_id", categoryId);
-  }
+  // Price lives on variants, so price sorting is done here over the
+  // matching ids, then only the requested page is loaded.
+  if (sort === "price-asc" || sort === "price-desc") {
+    const { data: idRows, error: idError } = await buildQuery("id", false)
+      .limit(2000)
+      .returns<Array<{ id: string }>>();
 
-  if (normalizedSearch) {
-    query = query.or(buildProductSearchFilter(normalizedSearch, skuProductIds));
-  }
+    if (idError) return empty(idError.message);
 
-  if (priceFilteredProductIds) {
-    query = query.in("id", priceFilteredProductIds);
-  }
+    const ids = (idRows ?? []).map((row) => row.id);
+    if (ids.length === 0) return empty();
 
-  const { data, count, error } = await query.returns<ProductRecord[]>();
+    const minPriceById = await getMinPriceByProductId(ids);
+    const direction = sort === "price-asc" ? 1 : -1;
+    const sortedIds = [...ids].sort((a, b) => {
+      const pa = minPriceById.get(a);
+      const pb = minPriceById.get(b);
+      if (pa === undefined && pb === undefined) return 0;
+      if (pa === undefined) return 1;
+      if (pb === undefined) return -1;
+      return (pa - pb) * direction;
+    });
+    const pageIds = sortedIds.slice(from, to + 1);
 
-  if (error) {
+    if (pageIds.length === 0) {
+      return { ...empty(), totalCount: ids.length };
+    }
+
+    const { data, error } = await supabase
+      .from("products")
+      .select(PRODUCT_COLUMNS)
+      .in("id", pageIds)
+      .returns<ProductRecord[]>();
+
+    if (error) return empty(error.message);
+
+    const order = new Map(pageIds.map((id, index) => [id, index]));
+    const ordered = [...(data ?? [])].sort(
+      (a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
+    );
+
     return {
-      products: [],
-      totalCount: 0,
+      products: await enrichProductCards(ordered),
+      totalCount: ids.length,
       page: safePage,
       pageSize: STOREFRONT_PRODUCTS_PAGE_SIZE,
-      error: error.message,
+      error: null,
     };
   }
+
+  let query = buildQuery(PRODUCT_COLUMNS, true);
+
+  if (sort === "name-asc" || sort === "name-desc") {
+    query = query.order("name", { ascending: sort === "name-asc" });
+  } else {
+    query = query.order("created_at", { ascending: false });
+  }
+
+  const { data, count, error } = await query
+    .range(from, to)
+    .returns<ProductRecord[]>();
+
+  if (error) return empty(error.message);
 
   const products = await enrichProductCards(data ?? []);
 
