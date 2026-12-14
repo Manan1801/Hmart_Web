@@ -1,14 +1,29 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthCard } from "@/src/components/auth/auth-card";
 import { ForgotPasswordForm } from "@/src/components/auth/forgot-password-form";
 import { getCurrentUser } from "@/src/lib/auth/session";
 
-export default async function ForgotPasswordPage() {
+export const metadata: Metadata = { title: "Forgot password" };
+
+type Props = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function ForgotPasswordPage({ searchParams }: Props) {
+  const params = await searchParams;
   const user = await getCurrentUser();
 
   if (user) {
-    redirect("/");
+    redirect("/account");
   }
+
+  const notice =
+    params.error === "expired"
+      ? "That reset link has expired. Enter your email to get a new one."
+      : params.error
+        ? "That reset link is invalid or was already used. Enter your email to get a new one."
+        : undefined;
 
   return (
     <AuthCard
@@ -17,10 +32,10 @@ export default async function ForgotPasswordPage() {
         label: "Sign in",
         href: "/login",
       }}
-      subtitle="Enter your account email and HMART will send you a secure password reset link."
-      title="Reset your password"
+      subtitle="Enter the email you signed up with and we'll email you a secure link to choose a new password."
+      title="Forgot your password?"
     >
-      <ForgotPasswordForm />
+      <ForgotPasswordForm notice={notice} />
     </AuthCard>
   );
 }

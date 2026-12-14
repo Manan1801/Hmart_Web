@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { resetPasswordAction } from "@/src/lib/auth/actions";
 import { initialAuthActionState } from "@/src/lib/auth/types";
 import { AuthMessage } from "./auth-message";
+import { PasswordField } from "./auth-fields";
 import { SubmitButton } from "./submit-button";
 
 type ResetPasswordFormProps = {
@@ -25,10 +26,10 @@ export function ResetPasswordForm({ canReset }: ResetPasswordFormProps) {
           tone="error"
         />
         <Link
-          className="flex h-11 w-full items-center justify-center rounded-full bg-green-600 px-4 text-sm font-medium text-white transition-colors hover:bg-green-700"
+          className="flex h-12 w-full items-center justify-center rounded-full bg-green-600 px-4 text-sm font-bold text-white transition-colors hover:bg-green-700"
           href="/forgot-password"
         >
-          Request reset link
+          Request a new reset link
         </Link>
       </div>
     );
@@ -38,31 +39,15 @@ export function ResetPasswordForm({ canReset }: ResetPasswordFormProps) {
     <form action={formAction} className="space-y-5">
       <AuthMessage state={state} />
 
-      <label className="block">
-        <span className="text-sm font-medium text-zinc-800">New password</span>
-        <input
-          autoComplete="new-password"
-          className="mt-2 h-11 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
-          minLength={8}
-          name="password"
-          required
-          type="password"
-        />
-      </label>
-
-      <label className="block">
-        <span className="text-sm font-medium text-zinc-800">
-          Confirm new password
-        </span>
-        <input
-          autoComplete="new-password"
-          className="mt-2 h-11 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
-          minLength={8}
-          name="confirmPassword"
-          required
-          type="password"
-        />
-      </label>
+      <PasswordField
+        autoComplete="new-password"
+        hint="At least 8 characters, with letters and numbers."
+        label="New password"
+        minLength={8}
+        name="password"
+        required
+      />
+      <PasswordField autoComplete="new-password" label="Confirm new password" minLength={8} name="confirmPassword" required />
 
       <SubmitButton pendingText="Updating password...">
         Update password

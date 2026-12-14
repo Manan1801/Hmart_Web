@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { AuthCard } from "@/src/components/auth/auth-card";
 import { SignupForm } from "@/src/components/auth/signup-form";
+import { getCurrentUser } from "@/src/lib/auth/session";
 
-export default function SignupPage() {
+export const metadata: Metadata = { title: "Create account" };
+export const dynamic = "force-dynamic";
+
+export default async function SignupPage() {
+  if (await getCurrentUser()) {
+    redirect("/");
+  }
+
   return (
     <AuthCard
       footer={{
@@ -9,7 +19,7 @@ export default function SignupPage() {
         label: "Sign in",
         href: "/login",
       }}
-      subtitle="Create a buyer account. Admin and delivery partner access can be assigned by HMART administrators."
+      subtitle="Create your HMART account with your email and a password. We'll send a link to verify your email."
       title="Create your account"
     >
       <SignupForm />

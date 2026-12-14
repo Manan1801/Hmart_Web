@@ -53,7 +53,12 @@ function SectionHeading({
   );
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { welcome } = await searchParams;
   const [{ departments, error: departmentsError }, featuredProducts] = await Promise.all([
     getStorefrontDepartments(),
     getFeaturedProducts(),
@@ -65,6 +70,19 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+      {welcome === "1" ? (
+        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-900" role="status">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-600 text-white">
+            <svg className="size-4" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
+              <path d="m4.5 12.75 6 6 9-13.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <p>
+            <span className="font-semibold">Welcome to HMART!</span> Your email is verified and you&apos;re signed in.
+          </p>
+        </div>
+      ) : null}
+
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-950 via-green-900 to-emerald-800 shadow-2xl shadow-emerald-950/20">
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-green-400/20 blur-3xl" />

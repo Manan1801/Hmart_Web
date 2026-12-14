@@ -22,7 +22,10 @@ export function AuthMessage({ state, message, tone }: AuthMessageProps) {
         : "border-zinc-200 bg-zinc-50 text-zinc-700";
 
   return (
-    <div className={`rounded-md border px-4 py-3 text-sm leading-6 ${classes}`}>
+    <div
+      className={`rounded-xl border px-4 py-3 text-sm leading-6 ${classes}`}
+      role={resolvedTone === "error" ? "alert" : "status"}
+    >
       {resolvedMessage}
     </div>
   );

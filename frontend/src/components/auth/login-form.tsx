@@ -1,58 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { loginAction } from "@/src/lib/auth/actions";
 import { initialAuthActionState } from "@/src/lib/auth/types";
 import { AuthMessage } from "./auth-message";
+import { PasswordField, TextField } from "./auth-fields";
+import { ResendVerification } from "./resend-verification";
 import { SubmitButton } from "./submit-button";
 
 type LoginFormProps = {
   nextPath: string;
-  notice?: string;
+  notice?: { message: string; tone: "success" | "error" | "info" };
 };
 
 export function LoginForm({ nextPath, notice }: LoginFormProps) {
   const [state, formAction] = useActionState(loginAction, initialAuthActionState);
+  const [email, setEmail] = useState("");
 
   return (
-    <form action={formAction} className="space-y-5">
-      {notice ? <AuthMessage message={notice} tone="success" /> : null}
-      <AuthMessage state={state} />
-      <input name="next" type="hidden" value={nextPath} />
+    <div className="space-y-5">
+      <form action={formAction} className="space-y-5" key={state.message}>
+        {notice && state.status === "idle" ? (
+          <AuthMessage message={notice.message} tone={notice.tone} />
+        ) : null}
+        <AuthMessage state={state} />
+        <input name="next" type="hidden" value={nextPath} />
 
-      <label className="block">
-        <span className="text-sm font-medium text-zinc-800">Email</span>
-        <input
+        <TextField
           autoComplete="email"
-          className="mt-2 h-11 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          defaultValue={state.fields?.email}
+          label="Email"
           name="email"
+          onChange={(event) => setEmail(event.target.value.trim())}
+          placeholder="you@example.com"
           required
           type="email"
         />
-      </label>
 
-      <label className="block">
-        <span className="text-sm font-medium text-zinc-800">Password</span>
-        <input
-          autoComplete="current-password"
-          className="mt-2 h-11 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
-          name="password"
-          required
-          type="password"
-        />
-      </label>
+        <div>
+          <PasswordField autoComplete="current-password" label="Password" name="password" required />
+          <div className="mt-2 flex justify-end">
+            <Link className="text-sm font-semibold text-green-700 hover:text-green-800" href="/forgot-password">
+              Forgot password?
+            </Link>
+          </div>
+        </div>
 
-      <div className="flex justify-end">
-        <Link
-          className="text-sm font-medium text-zinc-950 underline"
-          href="/forgot-password"
-        >
-          Forgot password?
-        </Link>
-      </div>
+        <SubmitButton pendingText="Signing in…">Sign in</SubmitButton>
+      </form>
 
-      <SubmitButton pendingText="Signing in...">Sign in</SubmitButton>
-    </form>
+      {state.code === "email_not_confirmed" ? <ResendVerification email={email || state.fields?.email || ""} /> : null}
+    </div>
   );
 }
