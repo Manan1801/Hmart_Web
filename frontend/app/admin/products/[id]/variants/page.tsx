@@ -26,7 +26,7 @@ export default async function ProductVariantsPage({
           description="Create, edit, activate, and manage product variants."
           title="Product Variants"
         />
-        <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
           <h2 className="text-base font-semibold">Unable to load variants</h2>
           <p className="mt-2 text-sm leading-6">{context.error}</p>
         </div>
@@ -62,13 +62,13 @@ export default async function ProductVariantsPage({
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
-            className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
             href={`/admin/products/${id}`}
           >
             Back to product
           </Link>
           <Link
-            className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
             href="/admin/products"
           >
             All products
@@ -77,7 +77,7 @@ export default async function ProductVariantsPage({
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
+        <section className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Create Variant</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Add another purchasable SKU with its own price and unit.
@@ -88,7 +88,7 @@ export default async function ProductVariantsPage({
         </section>
 
         <section className="space-y-4">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <h2 className="text-base font-semibold text-zinc-950">Variant List</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-600">
               Review variants and manage SKU details, pricing, and availability.

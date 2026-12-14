@@ -40,7 +40,7 @@ export function ProductVariantForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Variant name</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={variantName}
             maxLength={120}
             name="name"
@@ -52,7 +52,7 @@ export function ProductVariantForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">SKU</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm uppercase outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm uppercase outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={variant?.sku}
             maxLength={64}
             minLength={2}
@@ -66,7 +66,7 @@ export function ProductVariantForm({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Price</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={variant?.price}
             max={10000000}
             min={0}
@@ -81,7 +81,7 @@ export function ProductVariantForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Unit</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={variant?.unit ?? ""}
           maxLength={32}
           minLength={1}
@@ -95,7 +95,7 @@ export function ProductVariantForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Weight (grams)</span>
         <input
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={variant?.weight_grams ?? ""}
           max={1000000}
           min={0}

@@ -40,7 +40,7 @@ export default function AdminInquiriesPage() {
   return (
     <>
       <AdminPageHeader
-        description="Customer inquiries, complaints, and feedback from the Contact Us form."
+eyebrow="Sales"         description="Customer inquiries, complaints, and feedback from the Contact Us form."
         title="Inquiries & Complaints"
       />
 
@@ -49,7 +49,7 @@ export default function AdminInquiriesPage() {
         {["", "open", "in_progress", "resolved", "closed"].map((s) => (
           <button
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-              filter === s ? "bg-zinc-950 text-white" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+              filter === s ? "bg-green-700 text-white" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
             }`}
             key={s}
             onClick={() => setFilter(s)}
@@ -77,7 +77,7 @@ export default function AdminInquiriesPage() {
       ) : (
         <div className="space-y-3">
           {inquiries.map((inquiry) => (
-            <div className="rounded-lg border border-zinc-200 bg-white p-5" key={inquiry.id}>
+            <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5" key={inquiry.id}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function AdminInquiriesPage() {
                 <div className="flex flex-col gap-1">
                   {inquiry.status !== "resolved" && (
                     <button
-                      className="rounded-md bg-green-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-green-700"
+                      className="rounded-lg bg-green-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-green-700"
                       onClick={() => updateStatus.mutate({ id: inquiry.id, status: "resolved" })}
                     >
                       Resolve
@@ -116,7 +116,7 @@ export default function AdminInquiriesPage() {
                   )}
                   {inquiry.status === "open" && (
                     <button
-                      className="rounded-md bg-blue-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-blue-700"
+                      className="rounded-lg bg-blue-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-blue-700"
                       onClick={() => updateStatus.mutate({ id: inquiry.id, status: "in_progress" })}
                     >
                       In Progress
@@ -124,7 +124,7 @@ export default function AdminInquiriesPage() {
                   )}
                   {inquiry.status !== "closed" && (
                     <button
-                      className="rounded-md bg-zinc-200 px-2.5 py-1 text-[10px] font-semibold text-zinc-700 hover:bg-zinc-300"
+                      className="rounded-lg bg-zinc-200 px-2.5 py-1 text-[10px] font-semibold text-zinc-700 hover:bg-zinc-300"
                       onClick={() => updateStatus.mutate({ id: inquiry.id, status: "closed" })}
                     >
                       Close

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StatusBadge } from "@/src/components/admin/admin-ui";
+import { getAdminReader, getBuyerNames } from "@/src/lib/admin/dashboard";
 import { AdminPageHeader } from "@/src/components/admin/admin-page-header";
 import { OrderStatusForm } from "@/src/components/admin/orders/order-status-form";
 import { getAdminOrdersFiltered } from "@/src/lib/admin/orders";
@@ -9,7 +11,7 @@ import { formatCurrency } from "@/src/lib/storefront/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Orders | HMART Admin",
+  title: "Orders",
   description: "Search, filter, and update HMART order status.",
 };
 
@@ -51,22 +53,27 @@ export default async function AdminOrdersPage({
   const search = getSearchParam(params, "q").trim();
   const status = getSearchParam(params, "status").trim();
   const { orders, error } = await getAdminOrdersFiltered({ search, status });
+  const { client } = await getAdminReader();
+  const buyerNames = await getBuyerNames(
+    client,
+    orders.map((order) => order.buyerId),
+  );
 
   return (
     <>
       <AdminPageHeader
-        description="Search orders, filter by fulfillment status, and update order status."
+eyebrow="Sales"         description="Search orders, filter by fulfillment status, and update order status."
         title="Orders"
       />
 
       <form
         action="/admin/orders"
-        className="mb-6 grid gap-4 rounded-lg border border-zinc-200 bg-white p-5 md:grid-cols-[minmax(0,1fr)_220px_auto]"
+        className="mb-6 grid gap-4 rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5 md:grid-cols-[minmax(0,1fr)_220px_auto]"
       >
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Order number</span>
           <input
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={search}
             name="q"
             placeholder="Search order number"
@@ -75,7 +82,7 @@ export default async function AdminOrdersPage({
         <label className="block">
           <span className="text-sm font-medium text-zinc-800">Status</span>
           <select
-            className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+            className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
             defaultValue={status}
             name="status"
           >
@@ -89,14 +96,14 @@ export default async function AdminOrdersPage({
         </label>
         <div className="flex items-end gap-2">
           <button
-            className="inline-flex h-10 items-center justify-center rounded-md bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-green-700 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800"
             type="submit"
           >
             Apply
           </button>
           {(search || status) ? (
             <Link
-              className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
               href="/admin/orders"
             >
               Clear
@@ -106,22 +113,22 @@ export default async function AdminOrdersPage({
       </form>
 
       {error ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
           <h2 className="text-base font-semibold">Unable to load orders</h2>
           <p className="mt-2 text-sm leading-6">{error}</p>
         </div>
       ) : orders.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-10 text-center">
+        <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center">
           <h2 className="text-lg font-semibold text-zinc-950">No orders found</h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-600">
             Try changing the search or status filter.
           </p>
         </div>
       ) : (
-        <section className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+        <section className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-zinc-200 text-sm">
-              <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+            <table className="min-w-full divide-y divide-zinc-100 text-sm">
+              <thead className="bg-zinc-50/80 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">
                 <tr>
                   <th className="px-5 py-3" scope="col">Order</th>
                   <th className="px-5 py-3" scope="col">Buyer</th>
@@ -131,22 +138,20 @@ export default async function AdminOrdersPage({
                   <th className="px-5 py-3" scope="col">Update</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-zinc-100">
                 {orders.map((order) => (
-                  <tr className="align-top text-zinc-700" key={order.id}>
+                  <tr className="align-middle text-zinc-700 transition-colors hover:bg-zinc-50/70" key={order.id}>
                     <td className="px-5 py-4 font-medium text-zinc-950">
                       <Link
-                        className="text-zinc-950 underline-offset-2 hover:underline"
+                        className="text-zinc-950 hover:text-green-700"
                         href={`/admin/orders/${order.id}`}
                       >
                         {order.orderNumber}
                       </Link>
                     </td>
-                    <td className="px-5 py-4">{order.buyerId.slice(0, 8)}</td>
+                    <td className="px-5 py-4">{buyerNames.get(order.buyerId) ?? `Customer ${order.buyerId.slice(0, 6)}`}</td>
                     <td className="px-5 py-4">
-                      <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
-                        {formatStatus(order.status)}
-                      </span>
+                      <StatusBadge status={order.status} />
                     </td>
                     <td className="px-5 py-4 font-medium text-zinc-950">
                       {formatCurrency(order.grandTotal)}

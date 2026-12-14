@@ -29,7 +29,7 @@ export function ProductStatusForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Product status</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10"
           defaultValue={currentStatus}
           name="status"
           required

@@ -9,6 +9,7 @@ import {
 } from "@/src/lib/admin/categories";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Categories" };
 
 type CategoriesPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -48,12 +49,12 @@ export default async function AdminCategoriesPage({
   return (
     <>
       <AdminPageHeader
-        description="Create, organize, search, and maintain HMART departments and subcategories."
+eyebrow="Catalog"         description="Create, organize, search, and maintain HMART departments and subcategories."
         title="Categories"
       />
 
       <div className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
+        <section className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">
             Create Category
           </h2>
@@ -69,7 +70,7 @@ export default async function AdminCategoriesPage({
         </section>
 
         <section className="space-y-4">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-base font-semibold text-zinc-950">
@@ -84,7 +85,7 @@ export default async function AdminCategoriesPage({
           </div>
 
           {categoryList.error || parentOptions.error ? (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
               <h2 className="text-base font-semibold">
                 Unable to load categories
               </h2>

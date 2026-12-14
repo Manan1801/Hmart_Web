@@ -29,7 +29,7 @@ export async function ProductDetailSummary({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-zinc-200 bg-white p-5">
+      <section className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-wide text-zinc-500">
@@ -44,19 +44,19 @@ export async function ProductDetailSummary({
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
               href={`/admin/products/${product.id}/variants`}
             >
               Manage variants
             </Link>
             <Link
-              className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
               href={`/admin/products/${product.id}/images`}
             >
               Manage images
             </Link>
             <Link
-              className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
               href="/admin/products"
             >
               Back to products
@@ -72,25 +72,25 @@ export async function ProductDetailSummary({
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <article className="rounded-lg border border-zinc-200 bg-white p-5">
+        <article className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <p className="text-sm font-medium text-zinc-500">Primary SKU</p>
           <p className="mt-3 text-lg font-semibold text-zinc-950">
             {baseVariant?.sku ?? "No SKU"}
           </p>
         </article>
-        <article className="rounded-lg border border-zinc-200 bg-white p-5">
+        <article className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <p className="text-sm font-medium text-zinc-500">Category</p>
           <p className="mt-3 text-lg font-semibold text-zinc-950">
             {product.categoryName}
           </p>
         </article>
-        <article className="rounded-lg border border-zinc-200 bg-white p-5">
+        <article className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <p className="text-sm font-medium text-zinc-500">Base Price</p>
           <p className="mt-3 text-lg font-semibold text-zinc-950">
             {baseVariant ? currencyFormatter.format(baseVariant.price) : "Not priced"}
           </p>
         </article>
-        <article className="rounded-lg border border-zinc-200 bg-white p-5">
+        <article className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <p className="text-sm font-medium text-zinc-500">Status</p>
           <p className="mt-3 text-lg font-semibold capitalize text-zinc-950">
             {product.status}
@@ -99,7 +99,7 @@ export async function ProductDetailSummary({
       </section>
 
       <section className="grid gap-6 xl:grid-cols-2">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">
             Edit Product
           </h2>
@@ -124,7 +124,7 @@ export async function ProductDetailSummary({
         </div>
 
         <div className="space-y-6">
-          <section className="rounded-lg border border-zinc-200 bg-white p-5">
+          <section className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <h2 className="text-base font-semibold text-zinc-950">
               Product Status
             </h2>
@@ -139,7 +139,7 @@ export async function ProductDetailSummary({
             </div>
           </section>
 
-          <section className="rounded-lg border border-zinc-200 bg-white p-5">
+          <section className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <h2 className="text-base font-semibold text-zinc-950">
               Delete Product
             </h2>
@@ -156,7 +156,7 @@ export async function ProductDetailSummary({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+      <section className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
         <div className="border-b border-zinc-200 px-5 py-4">
           <h2 className="text-base font-semibold text-zinc-950">
             Variant Snapshot
@@ -168,15 +168,15 @@ export async function ProductDetailSummary({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-zinc-200 text-sm">
-              <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+            <table className="min-w-full divide-y divide-zinc-100 text-sm">
+              <thead className="bg-zinc-50/80 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">
                 <tr>
                   <th className="px-5 py-3" scope="col">SKU</th>
                   <th className="px-5 py-3" scope="col">Price</th>
                   <th className="px-5 py-3" scope="col">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-zinc-100">
                 {product.variants.map((variant) => (
                   <tr className="text-zinc-700" key={variant.id}>
                     <td className="px-5 py-4 font-medium text-zinc-950">
@@ -196,7 +196,7 @@ export async function ProductDetailSummary({
         )}
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+      <section className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
         <div className="border-b border-zinc-200 px-5 py-4">
           <h2 className="text-base font-semibold text-zinc-950">
             Image Records
@@ -208,15 +208,15 @@ export async function ProductDetailSummary({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-zinc-200 text-sm">
-              <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+            <table className="min-w-full divide-y divide-zinc-100 text-sm">
+              <thead className="bg-zinc-50/80 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">
                 <tr>
                   <th className="px-5 py-3" scope="col">Alt Text</th>
                   <th className="px-5 py-3" scope="col">Sort</th>
                   <th className="px-5 py-3" scope="col">Primary</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-zinc-100">
                 {product.images.map((image) => (
                   <tr className="text-zinc-700" key={image.id}>
                     <td className="px-5 py-4 font-medium text-zinc-950">

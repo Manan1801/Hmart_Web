@@ -37,7 +37,7 @@ export function AssignDeliveryForm({
       <label className="block">
         <span className="text-sm font-medium text-zinc-800">Delivery partner</span>
         <select
-          className="mt-2 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-zinc-950 disabled:bg-zinc-100"
+          className="mt-2 h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none transition-colors focus:border-green-600 focus:ring-4 focus:ring-green-600/10 disabled:bg-zinc-100"
           defaultValue={currentPartnerId ?? ""}
           disabled={disabled}
           name="partnerId"
@@ -54,7 +54,7 @@ export function AssignDeliveryForm({
         </select>
       </label>
       <button
-        className="inline-flex h-10 items-center justify-center rounded-md bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
+        className="inline-flex h-10 items-center justify-center rounded-lg bg-green-700 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
         disabled={isPending || disabled}
         type="submit"
       >

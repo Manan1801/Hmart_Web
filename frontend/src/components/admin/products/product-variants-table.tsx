@@ -28,10 +28,10 @@ export function ProductVariantsTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+    <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-zinc-200 text-sm">
-          <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+        <table className="min-w-full divide-y divide-zinc-100 text-sm">
+          <thead className="bg-zinc-50/80 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">
             <tr>
               <th className="px-5 py-3" scope="col">SKU</th>
               <th className="px-5 py-3" scope="col">Name</th>
@@ -42,7 +42,7 @@ export function ProductVariantsTable({
               <th className="px-5 py-3" scope="col">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200">
+          <tbody className="divide-y divide-zinc-100">
             {variants.map((variant) => {
               const isActive = variant.is_active !== false;
               const variantName =
@@ -77,7 +77,7 @@ export function ProductVariantsTable({
                     </span>
                   </td>
                   <td className="w-80 px-5 py-4">
-                    <details className="group rounded-md border border-zinc-200">
+                    <details className="group rounded-lg border border-zinc-200">
                       <summary className="cursor-pointer list-none px-3 py-2 text-sm font-medium text-zinc-950">
                         Manage
                       </summary>

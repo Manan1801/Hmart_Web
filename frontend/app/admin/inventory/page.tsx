@@ -33,6 +33,7 @@ import {
 } from "@/src/lib/admin/inventory";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Inventory" };
 
 type InventoryPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -108,19 +109,19 @@ export default async function AdminInventoryPage({
   return (
     <>
       <AdminPageHeader
-        description="Manage warehouse locations, stock levels, transfers, and inventory audit history."
+eyebrow="Catalog"         description="Manage warehouse locations, stock levels, transfers, and inventory audit history."
         title="Inventory"
       />
 
       {loadError ? (
-        <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-5 text-red-900">
+        <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
           <h2 className="text-base font-semibold">Unable to load inventory</h2>
           <p className="mt-2 text-sm leading-6">{loadError}</p>
         </div>
       ) : null}
 
-      <section className="mb-8 space-y-4">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+      <section className="mb-8 scroll-mt-24 space-y-4" id="low-stock">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Low Stock Dashboard</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Variants at or below their reorder threshold across all locations.
@@ -142,7 +143,7 @@ export default async function AdminInventoryPage({
       </section>
 
       <section className="mb-8 grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Create Location</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Add a warehouse or store used for stock tracking.
@@ -153,7 +154,7 @@ export default async function AdminInventoryPage({
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="text-base font-semibold text-zinc-950">
@@ -183,7 +184,7 @@ export default async function AdminInventoryPage({
       </section>
 
       <section className="mb-8 grid gap-6 xl:grid-cols-2">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Add Stock</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Record incoming inventory at a location.
@@ -202,7 +203,7 @@ export default async function AdminInventoryPage({
           </div>
         </div>
 
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Remove Stock</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Record outgoing inventory from a location.
@@ -221,7 +222,7 @@ export default async function AdminInventoryPage({
           </div>
         </div>
 
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Transfer Stock</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Move units between two active locations.
@@ -240,7 +241,7 @@ export default async function AdminInventoryPage({
           </div>
         </div>
 
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <h2 className="text-base font-semibold text-zinc-950">Adjust Stock</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             Correct on-hand counts with an audited adjustment entry.
@@ -261,7 +262,7 @@ export default async function AdminInventoryPage({
       </section>
 
       <section className="mb-8 space-y-4">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <div className="flex flex-col gap-4">
             <div>
               <h2 className="text-base font-semibold text-zinc-950">Stock by Variant</h2>
@@ -291,7 +292,7 @@ export default async function AdminInventoryPage({
       </section>
 
       <section className="space-y-4">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-base font-semibold text-zinc-950">
